@@ -1,0 +1,116 @@
+{
+    "version": 1,
+    "subject": "education",
+    "title": "Small classes",
+    "story": {
+        "question": "Do pupils learn more in small classes?",
+        "background": "A school board could afford smaller classes for some pupils. Before it decides, it wants to know whether they learn more in one year.",
+        "treatment": "a small class",
+        "treated": "Small class",
+        "other": "Usual class",
+        "nothing": "They stay in classes of the usual size.",
+        "placebo": "",
+        "units": "pupils",
+        "population": "all pupils of the district",
+        "easy": "Use schools that offer to take part",
+        "drawn": "Draw pupils from the list of the district"
+    },
+    "variables": [
+        {
+            "id": "income",
+            "name": "Income of the family",
+            "unit": "thousand a year",
+            "kind": "continuous",
+            "mean": 55,
+            "sd": 15,
+            "decimals": 0,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "earlier",
+            "name": "Test score last year",
+            "unit": "points",
+            "kind": "continuous",
+            "mean": 480,
+            "sd": 45,
+            "decimals": 0,
+            "causes": {
+                "income": 0.5
+            },
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "siblings",
+            "name": "Brothers and sisters",
+            "unit": "",
+            "kind": "continuous",
+            "mean": 3,
+            "sd": 0.8,
+            "decimals": 0,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        }
+    ],
+    "outcome": {
+        "name": "Test score",
+        "unit": "points",
+        "kind": "continuous",
+        "mean": 500,
+        "sd": 50,
+        "decimals": 0,
+        "better": "higher",
+        "effect": 24,
+        "relevant": 20,
+        "causes": {
+            "income": 8,
+            "earlier": 38
+        },
+        "depends": {
+            "income": -9
+        },
+        "stability": 0.7
+    },
+    "choosing": {
+        "base": 40,
+        "causes": {
+            "income": 14,
+            "earlier": 12
+        }
+    },
+    "volunteering": {
+        "base": 35,
+        "causes": {
+            "income": 18
+        }
+    },
+    "distortion": {
+        "expectation": 0,
+        "observer": 0,
+        "trend": 25
+    },
+    "leaveout": [
+        "placebo"
+    ],
+    "impossible": {},
+    "prices": {
+        "random": 40,
+        "placebo": 30,
+        "participants": 10,
+        "both": 20,
+        "randomsample": 40
+    },
+    "budget": 400,
+    "participants": {
+        "min": 10,
+        "max": 300,
+        "price": 1,
+        "start": 50
+    }
+}

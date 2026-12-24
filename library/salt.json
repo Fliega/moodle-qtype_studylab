@@ -1,0 +1,114 @@
+{
+    "version": 1,
+    "subject": "nutrition",
+    "title": "Less salt",
+    "story": {
+        "question": "Does eating less salt lower blood pressure?",
+        "background": "Doctors often advise people to eat less salt. A canteen can cook with half the salt for some of its guests.",
+        "treatment": "food with less salt",
+        "treated": "Less salt",
+        "other": "Usual food",
+        "nothing": "They eat at home as before.",
+        "placebo": "The usual canteen food, said to be special",
+        "units": "people",
+        "population": "all employees with raised blood pressure",
+        "easy": "Ask for volunteers in the canteen",
+        "drawn": "Draw names from the list of employees"
+    },
+    "variables": [
+        {
+            "id": "weight",
+            "name": "Weight",
+            "unit": "kg",
+            "kind": "continuous",
+            "mean": 82,
+            "sd": 12,
+            "decimals": 0,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "exercise",
+            "name": "Exercise per week",
+            "unit": "hours",
+            "kind": "continuous",
+            "mean": 3,
+            "sd": 0.9,
+            "decimals": 1,
+            "causes": {
+                "weight": -0.3
+            },
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "age",
+            "name": "Age",
+            "unit": "years",
+            "kind": "continuous",
+            "mean": 47,
+            "sd": 9,
+            "decimals": 0,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        }
+    ],
+    "outcome": {
+        "name": "Blood pressure",
+        "unit": "mmHg",
+        "kind": "continuous",
+        "mean": 142,
+        "sd": 10,
+        "decimals": 0,
+        "better": "lower",
+        "effect": -4.5,
+        "relevant": 4,
+        "causes": {
+            "weight": 3,
+            "exercise": -4.5,
+            "age": 2
+        },
+        "depends": {
+            "exercise": 2
+        },
+        "stability": 0.6
+    },
+    "choosing": {
+        "base": 40,
+        "causes": {
+            "exercise": 20
+        }
+    },
+    "volunteering": {
+        "base": 35,
+        "causes": {
+            "exercise": 20
+        }
+    },
+    "distortion": {
+        "expectation": -2.5,
+        "observer": -1,
+        "trend": -4
+    },
+    "leaveout": [],
+    "impossible": {},
+    "prices": {
+        "random": 40,
+        "placebo": 30,
+        "participants": 10,
+        "both": 20,
+        "randomsample": 40
+    },
+    "budget": 400,
+    "participants": {
+        "min": 10,
+        "max": 300,
+        "price": 1,
+        "start": 50
+    }
+}

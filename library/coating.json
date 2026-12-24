@@ -1,0 +1,114 @@
+{
+    "version": 1,
+    "subject": "engineering",
+    "title": "Coating against wear",
+    "story": {
+        "question": "Does a new coating make drills last longer?",
+        "background": "A factory uses hundreds of drills. A supplier offers a coating that is said to make them last longer.",
+        "treatment": "the coating",
+        "treated": "With coating",
+        "other": "Without coating",
+        "nothing": "They are used as delivered.",
+        "placebo": "",
+        "units": "drills",
+        "population": "all drills of the factory",
+        "easy": "Take drills from the nearest machine",
+        "drawn": "Draw drills from the whole store"
+    },
+    "variables": [
+        {
+            "id": "hardness",
+            "name": "Hardness of the steel",
+            "unit": "points",
+            "kind": "continuous",
+            "mean": 62,
+            "sd": 2,
+            "decimals": 1,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "speed",
+            "name": "Speed of the machine",
+            "unit": "turns per second",
+            "kind": "continuous",
+            "mean": 30,
+            "sd": 5,
+            "decimals": 0,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "batch",
+            "name": "Age of the batch",
+            "unit": "weeks",
+            "kind": "continuous",
+            "mean": 10,
+            "sd": 2.8,
+            "decimals": 0,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        }
+    ],
+    "outcome": {
+        "name": "Working time until worn",
+        "unit": "hours",
+        "kind": "continuous",
+        "mean": 42,
+        "sd": 8,
+        "decimals": 1,
+        "better": "higher",
+        "effect": 4,
+        "relevant": 3.2,
+        "causes": {
+            "hardness": 5.4,
+            "speed": -2.5
+        },
+        "depends": {
+            "speed": 1.8
+        },
+        "stability": 0.3
+    },
+    "choosing": {
+        "base": 40,
+        "causes": {
+            "hardness": 20,
+            "speed": -6
+        }
+    },
+    "volunteering": {
+        "base": 35,
+        "causes": {
+            "speed": -20
+        }
+    },
+    "distortion": {
+        "expectation": 0,
+        "observer": 0,
+        "trend": 5
+    },
+    "leaveout": [
+        "placebo"
+    ],
+    "impossible": {},
+    "prices": {
+        "random": 40,
+        "placebo": 30,
+        "participants": 10,
+        "both": 20,
+        "randomsample": 40
+    },
+    "budget": 420,
+    "participants": {
+        "min": 10,
+        "max": 300,
+        "price": 1,
+        "start": 50
+    }
+}

@@ -1,0 +1,114 @@
+{
+    "version": 1,
+    "subject": "medicine",
+    "title": "Blood pressure tablet",
+    "story": {
+        "question": "Does a new tablet lower blood pressure?",
+        "background": "A company says that its new tablet helps people with high blood pressure. The town hospital wants to know if that is true.",
+        "treatment": "the tablet",
+        "treated": "With the tablet",
+        "other": "Without the tablet",
+        "nothing": "They live as before.",
+        "placebo": "A tablet without an active ingredient that looks the same",
+        "units": "people",
+        "population": "everybody in the town with high blood pressure",
+        "easy": "Put up a notice in the hospital",
+        "drawn": "Draw names from the town register"
+    },
+    "variables": [
+        {
+            "id": "age",
+            "name": "Age",
+            "unit": "years",
+            "kind": "continuous",
+            "mean": 58,
+            "sd": 9,
+            "decimals": 0,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "severity",
+            "name": "Blood pressure a year ago",
+            "unit": "mmHg",
+            "kind": "continuous",
+            "mean": 152,
+            "sd": 9,
+            "decimals": 0,
+            "causes": {
+                "age": 0.4
+            },
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "exercise",
+            "name": "Exercise per week",
+            "unit": "hours",
+            "kind": "continuous",
+            "mean": 3,
+            "sd": 1,
+            "decimals": 1,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        }
+    ],
+    "outcome": {
+        "name": "Blood pressure",
+        "unit": "mmHg",
+        "kind": "continuous",
+        "mean": 150,
+        "sd": 10,
+        "decimals": 0,
+        "better": "lower",
+        "effect": -5,
+        "relevant": 4,
+        "causes": {
+            "severity": 6,
+            "age": 1,
+            "exercise": -1
+        },
+        "depends": {
+            "exercise": -2.5
+        },
+        "stability": 0.6
+    },
+    "choosing": {
+        "base": 40,
+        "causes": {
+            "severity": -20
+        }
+    },
+    "volunteering": {
+        "base": 35,
+        "causes": {
+            "exercise": 18
+        }
+    },
+    "distortion": {
+        "expectation": -3,
+        "observer": -1.5,
+        "trend": -4
+    },
+    "leaveout": [],
+    "impossible": {},
+    "prices": {
+        "random": 40,
+        "placebo": 30,
+        "participants": 10,
+        "both": 20,
+        "randomsample": 40
+    },
+    "budget": 400,
+    "participants": {
+        "min": 10,
+        "max": 300,
+        "price": 1,
+        "start": 50
+    }
+}

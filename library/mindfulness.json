@@ -1,0 +1,115 @@
+{
+    "version": 1,
+    "subject": "psychology",
+    "title": "Mindfulness app and stress",
+    "story": {
+        "question": "Does a mindfulness app reduce stress?",
+        "background": "A health insurer wants to offer an app with daily breathing exercises. First it wants to know whether the app reduces stress.",
+        "treatment": "the app",
+        "treated": "With the app",
+        "other": "Without the app",
+        "nothing": "They get no app.",
+        "placebo": "An app with quiet stories but no exercises",
+        "units": "people",
+        "population": "everybody insured with the company",
+        "easy": "Advertise on social media",
+        "drawn": "Draw names from the list of the insurer"
+    },
+    "variables": [
+        {
+            "id": "before",
+            "name": "Stress last year",
+            "unit": "points",
+            "kind": "continuous",
+            "mean": 52,
+            "sd": 11,
+            "decimals": 0,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "openness",
+            "name": "Openness score",
+            "unit": "points",
+            "kind": "continuous",
+            "mean": 50,
+            "sd": 10,
+            "decimals": 0,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "work",
+            "name": "Working hours per week",
+            "unit": "hours",
+            "kind": "continuous",
+            "mean": 38,
+            "sd": 7,
+            "decimals": 0,
+            "causes": {
+                "before": 0.3
+            },
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        }
+    ],
+    "outcome": {
+        "name": "Stress score",
+        "unit": "points",
+        "kind": "continuous",
+        "mean": 52,
+        "sd": 12,
+        "decimals": 0,
+        "better": "lower",
+        "effect": -4.5,
+        "relevant": 4,
+        "causes": {
+            "before": 2,
+            "work": 6,
+            "openness": -0.5
+        },
+        "depends": {
+            "openness": -2
+        },
+        "stability": 0.6
+    },
+    "choosing": {
+        "base": 40,
+        "causes": {
+            "work": -20,
+            "openness": 8
+        }
+    },
+    "volunteering": {
+        "base": 35,
+        "causes": {
+            "openness": 20
+        }
+    },
+    "distortion": {
+        "expectation": -4,
+        "observer": 0,
+        "trend": -3
+    },
+    "leaveout": [],
+    "impossible": {},
+    "prices": {
+        "random": 40,
+        "placebo": 30,
+        "participants": 10,
+        "both": 20,
+        "randomsample": 40
+    },
+    "budget": 500,
+    "participants": {
+        "min": 10,
+        "max": 300,
+        "price": 1,
+        "start": 50
+    }
+}

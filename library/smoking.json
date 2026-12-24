@@ -1,0 +1,133 @@
+{
+    "version": 1,
+    "subject": "medicine",
+    "title": "Smoking and fitness",
+    "story": {
+        "question": "Does smoking reduce fitness?",
+        "background": "A sports doctor sees that smokers get out of breath sooner. But smokers also differ from other people in many other ways.",
+        "treatment": "cigarettes",
+        "treated": "Smokers",
+        "other": "Non-smokers",
+        "nothing": "They do not smoke.",
+        "placebo": "",
+        "units": "people",
+        "population": "all adults in the town",
+        "easy": "Ask members of a gym",
+        "drawn": "Draw names from the town register"
+    },
+    "variables": [
+        {
+            "id": "age",
+            "name": "Age",
+            "unit": "years",
+            "kind": "continuous",
+            "mean": 44,
+            "sd": 12,
+            "decimals": 0,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "exercise",
+            "name": "Exercise per week",
+            "unit": "hours",
+            "kind": "continuous",
+            "mean": 3,
+            "sd": 0.9,
+            "decimals": 1,
+            "causes": {
+                "age": -0.3
+            },
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "alcohol",
+            "name": "Drinks per week",
+            "unit": "drinks",
+            "kind": "continuous",
+            "mean": 6,
+            "sd": 1.9,
+            "decimals": 0,
+            "causes": {
+                "exercise": -0.3
+            },
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "breath",
+            "name": "Lung function",
+            "unit": "litres",
+            "kind": "continuous",
+            "mean": 4,
+            "sd": 0.6,
+            "decimals": 1,
+            "causes": {},
+            "moved": -1,
+            "measurable": true,
+            "price": 10
+        }
+    ],
+    "outcome": {
+        "name": "Fitness score",
+        "unit": "points",
+        "kind": "continuous",
+        "mean": 60,
+        "sd": 11,
+        "decimals": 0,
+        "better": "higher",
+        "effect": -5.5,
+        "relevant": 4,
+        "causes": {
+            "age": -4,
+            "exercise": 5,
+            "breath": 3
+        },
+        "depends": {},
+        "stability": 0.6
+    },
+    "choosing": {
+        "base": 40,
+        "causes": {
+            "exercise": -21,
+            "alcohol": 6
+        }
+    },
+    "volunteering": {
+        "base": 30,
+        "causes": {
+            "exercise": 20
+        }
+    },
+    "distortion": {
+        "expectation": 0,
+        "observer": 0,
+        "trend": -5
+    },
+    "leaveout": [
+        "placebo"
+    ],
+    "impossible": {
+        "random": "Nobody may be told to smoke. That would harm people.",
+        "beforeafter": "You would have to make people start smoking. That would harm them."
+    },
+    "prices": {
+        "random": 40,
+        "placebo": 30,
+        "participants": 10,
+        "both": 20,
+        "randomsample": 40
+    },
+    "budget": 400,
+    "participants": {
+        "min": 10,
+        "max": 300,
+        "price": 1,
+        "start": 50
+    }
+}

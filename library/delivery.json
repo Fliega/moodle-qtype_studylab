@@ -1,0 +1,115 @@
+{
+    "version": 1,
+    "subject": "business",
+    "title": "Free delivery",
+    "story": {
+        "question": "Do customers spend more when delivery is free?",
+        "background": "A shop thinks about free delivery. It costs money, so it must raise the amount customers spend in a month.",
+        "treatment": "free delivery",
+        "treated": "Free delivery",
+        "other": "Usual delivery",
+        "nothing": "They pay for delivery as before.",
+        "placebo": "",
+        "units": "customers",
+        "population": "all customers of the shop",
+        "easy": "Ask readers of the newsletter",
+        "drawn": "Draw customers from the list"
+    },
+    "variables": [
+        {
+            "id": "income",
+            "name": "Income",
+            "unit": "thousand a year",
+            "kind": "continuous",
+            "mean": 42,
+            "sd": 11,
+            "decimals": 0,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "orders",
+            "name": "Orders last year",
+            "unit": "orders",
+            "kind": "continuous",
+            "mean": 14,
+            "sd": 4,
+            "decimals": 0,
+            "causes": {
+                "income": 0.4
+            },
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "age",
+            "name": "Age",
+            "unit": "years",
+            "kind": "continuous",
+            "mean": 41,
+            "sd": 11,
+            "decimals": 0,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        }
+    ],
+    "outcome": {
+        "name": "Spent per month",
+        "unit": "euros",
+        "kind": "continuous",
+        "mean": 84,
+        "sd": 22,
+        "decimals": 0,
+        "better": "higher",
+        "effect": 10,
+        "relevant": 8,
+        "causes": {
+            "orders": 11,
+            "income": 4
+        },
+        "depends": {
+            "orders": 5
+        },
+        "stability": 0.6
+    },
+    "choosing": {
+        "base": 40,
+        "causes": {
+            "orders": 20
+        }
+    },
+    "volunteering": {
+        "base": 35,
+        "causes": {
+            "orders": 20
+        }
+    },
+    "distortion": {
+        "expectation": 0,
+        "observer": 0,
+        "trend": 11
+    },
+    "leaveout": [
+        "placebo"
+    ],
+    "impossible": {},
+    "prices": {
+        "random": 40,
+        "placebo": 30,
+        "participants": 10,
+        "both": 20,
+        "randomsample": 40
+    },
+    "budget": 460,
+    "participants": {
+        "min": 10,
+        "max": 300,
+        "price": 1,
+        "start": 50
+    }
+}

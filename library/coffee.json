@@ -1,0 +1,113 @@
+{
+    "version": 1,
+    "subject": "nutrition",
+    "title": "Coffee and concentration",
+    "story": {
+        "question": "Does coffee improve concentration?",
+        "background": "Many people swear by their morning coffee. You can test how well they concentrate an hour after breakfast.",
+        "treatment": "coffee",
+        "treated": "With coffee",
+        "other": "Without coffee",
+        "nothing": "They get nothing to drink.",
+        "placebo": "Coffee without caffeine that tastes the same",
+        "units": "people",
+        "population": "all employees of the company",
+        "easy": "Ask people in the coffee corner",
+        "drawn": "Draw names from the list of employees"
+    },
+    "variables": [
+        {
+            "id": "sleep",
+            "name": "Hours of sleep",
+            "unit": "hours",
+            "kind": "continuous",
+            "mean": 6.8,
+            "sd": 0.9,
+            "decimals": 1,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "habit",
+            "name": "Cups per week",
+            "unit": "cups",
+            "kind": "continuous",
+            "mean": 11,
+            "sd": 3.4,
+            "decimals": 0,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "age",
+            "name": "Age",
+            "unit": "years",
+            "kind": "continuous",
+            "mean": 40,
+            "sd": 11,
+            "decimals": 0,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        }
+    ],
+    "outcome": {
+        "name": "Concentration score",
+        "unit": "points",
+        "kind": "continuous",
+        "mean": 70,
+        "sd": 11,
+        "decimals": 0,
+        "better": "higher",
+        "effect": 4.5,
+        "relevant": 4,
+        "causes": {
+            "sleep": 3,
+            "age": -5,
+            "habit": -1
+        },
+        "depends": {
+            "habit": 2.4
+        },
+        "stability": 0.6
+    },
+    "choosing": {
+        "base": 45,
+        "causes": {
+            "age": -20,
+            "habit": 8
+        }
+    },
+    "volunteering": {
+        "base": 35,
+        "causes": {
+            "habit": 22
+        }
+    },
+    "distortion": {
+        "expectation": 4,
+        "observer": 0,
+        "trend": 3.5
+    },
+    "leaveout": [],
+    "impossible": {},
+    "prices": {
+        "random": 40,
+        "placebo": 30,
+        "participants": 10,
+        "both": 20,
+        "randomsample": 40
+    },
+    "budget": 500,
+    "participants": {
+        "min": 10,
+        "max": 300,
+        "price": 1,
+        "start": 50
+    }
+}

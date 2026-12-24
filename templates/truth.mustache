@@ -1,0 +1,73 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template qtype_studylab/truth
+
+    The hidden model in words, shown with the right answer.
+
+    Context variables required for this template:
+    * effect - sentence about the real effect
+    * average - sentence about many repeated studies, if a study was run
+    * curve - drawing of repeated studies with points, truth, own and zero, if a study was run
+    * causes - sentences about what else moved the numbers
+    * weaknesses - weaknesses of the study
+    * fits - conclusion that fits the data of the student, if a study was run
+    * best - best plan
+    * bestanalysis - comparison that suits it
+
+    Example context (json):
+    {
+        "effect": "In truth, the tablet changes the outcome by -5.0 mmHg.",
+        "average": "If you repeated your study many times, the results would be around -5.0.",
+        "curve": {"points": "30,110 300,25 570,110", "truth": 300, "own": 280, "zero": 560},
+        "causes": ["The outcome also changes with time."],
+        "weaknesses": ["Too few people."],
+        "fits": ["There is a difference, and it is large enough to matter"],
+        "best": "A draw decides.",
+        "bestanalysis": "Compare the two groups"
+    }
+}}
+<section class="qtstl-truth">
+    <h4 class="h5">{{#str}}truth, qtype_studylab{{/str}}</h4>
+    <p>{{effect}}</p>
+    {{#curve}}
+        <h5 class="h6">{{#str}}truthrepeat, qtype_studylab{{/str}}</h5>
+        <svg viewBox="0 0 600 150" class="qtstl-curve" aria-hidden="true" focusable="false">
+            <polyline points="{{points}}" class="qtstl-bell"></polyline>
+            <path d="M20 110H580" class="qtstl-axis"></path>
+            <path d="M{{zero}} 104V116" class="qtstl-axis"></path>
+            <text x="{{zero}}" y="143" text-anchor="middle">{{#str}}zeroline, qtype_studylab{{/str}}</text>
+            <path d="M{{truth}} 18V116" class="qtstl-line-truth"></path>
+            <text x="{{truth}}" y="14" text-anchor="middle">{{#str}}truthline, qtype_studylab{{/str}}</text>
+            <path d="M{{own}} 40V116" class="qtstl-line-own"></path>
+            <text x="{{own}}" y="129" text-anchor="middle">{{#str}}ownline, qtype_studylab{{/str}}</text>
+        </svg>
+    {{/curve}}
+    {{#average}}<p>{{average}}</p>{{/average}}
+    <h5 class="h6">{{#str}}truthcauses, qtype_studylab{{/str}}</h5>
+    <ul>{{#causes}}<li>{{.}}</li>{{/causes}}</ul>
+    {{#weaknesses.0}}
+        <h5 class="h6">{{#str}}truthweak, qtype_studylab{{/str}}</h5>
+        <ul>{{#weaknesses}}<li>{{.}}</li>{{/weaknesses}}</ul>
+    {{/weaknesses.0}}
+    {{#fits.0}}
+        <h5 class="h6">{{#str}}truthfits, qtype_studylab{{/str}}</h5>
+        <ul>{{#fits}}<li>{{.}}</li>{{/fits}}</ul>
+    {{/fits.0}}
+    <h5 class="h6">{{#str}}truthbest, qtype_studylab{{/str}}</h5>
+    <p>{{best}} {{#str}}truthbestanalysis, qtype_studylab, {{bestanalysis}}{{/str}}</p>
+</section>

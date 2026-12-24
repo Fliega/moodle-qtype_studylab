@@ -1,0 +1,43 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template qtype_studylab/workspace
+
+    The place where a student works. The script fills it.
+
+    Context variables required for this template:
+    * uniqid - id of the element
+    * inputname - name of the form field with the answer
+    * answer - answer as JSON
+    * config - everything the script needs, as JSON
+    * error - message if the answer is not complete
+
+    Example context (json):
+    {
+        "uniqid": "question-1-1-studylab",
+        "inputname": "q1:1_answer",
+        "answer": "",
+        "config": "{}",
+        "error": ""
+    }
+}}
+<div id="{{uniqid}}" class="qtstl-workspace" data-qtstl-config="{{config}}">
+    <input type="hidden" name="{{inputname}}" value="{{answer}}" data-qtstl-answer>
+    {{#error}}<div class="alert alert-warning" role="alert">{{error}}</div>{{/error}}
+    <div data-qtstl-place></div>
+    <noscript><p class="alert alert-warning">{{#str}}noscript, qtype_studylab{{/str}}</p></noscript>
+</div>

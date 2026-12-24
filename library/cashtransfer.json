@@ -1,0 +1,117 @@
+{
+    "version": 1,
+    "subject": "economics",
+    "title": "Cash support and school",
+    "story": {
+        "question": "Does cash support keep children in school?",
+        "background": "In a poor region, many children leave school early. A charity can pay some families a small sum each month.",
+        "treatment": "cash support",
+        "treated": "With support",
+        "other": "Without support",
+        "nothing": "They get no support.",
+        "placebo": "",
+        "units": "families",
+        "population": "all families of the region",
+        "easy": "Take families that come to the office",
+        "drawn": "Draw families from the list of the villages"
+    },
+    "variables": [
+        {
+            "id": "wealth",
+            "name": "Size of the farm",
+            "unit": "hectares",
+            "kind": "continuous",
+            "mean": 4,
+            "sd": 1.1,
+            "decimals": 1,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "distance",
+            "name": "Way to school",
+            "unit": "km",
+            "kind": "continuous",
+            "mean": 6,
+            "sd": 1.8,
+            "decimals": 1,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "literate",
+            "name": "A parent can read",
+            "unit": "",
+            "kind": "binary",
+            "mean": 55,
+            "sd": 0,
+            "decimals": 0,
+            "causes": {
+                "wealth": 10
+            },
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        }
+    ],
+    "outcome": {
+        "name": "Child still in school",
+        "unit": "%",
+        "kind": "binary",
+        "mean": 58,
+        "sd": 0,
+        "decimals": 0,
+        "better": "higher",
+        "effect": 14,
+        "relevant": 12,
+        "causes": {
+            "wealth": 13,
+            "distance": -6,
+            "literate": 5
+        },
+        "depends": {
+            "literate": -7
+        },
+        "stability": 0.6
+    },
+    "choosing": {
+        "base": 40,
+        "causes": {
+            "wealth": -20
+        }
+    },
+    "volunteering": {
+        "base": 40,
+        "causes": {
+            "literate": 18,
+            "distance": -8
+        }
+    },
+    "distortion": {
+        "expectation": 0,
+        "observer": 0,
+        "trend": -12
+    },
+    "leaveout": [
+        "placebo"
+    ],
+    "impossible": {},
+    "prices": {
+        "random": 40,
+        "placebo": 30,
+        "participants": 10,
+        "both": 20,
+        "randomsample": 40
+    },
+    "budget": 1100,
+    "participants": {
+        "min": 20,
+        "max": 500,
+        "price": 1,
+        "start": 100
+    }
+}

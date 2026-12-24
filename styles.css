@@ -1,0 +1,388 @@
+/* Study design questions. All colours come from the theme; the fallbacks are for Moodle 4.5, which has no colour variables. */
+.que.studylab .qtstl-workspace,
+.que.studylab .qtstl-review,
+.que.studylab .qtstl-truth {
+    --qtstl-accent: var(--bs-primary, #0f6cbf);
+    --qtstl-tint: var(--bs-primary-bg-subtle, #e3eef8);
+    --qtstl-line: var(--bs-border-color, #ced4da);
+    --qtstl-soft: var(--bs-secondary-color, #5b6570);
+    max-width: 48rem;
+}
+
+.que.studylab .qtstl-steps {
+    display: flex;
+    gap: 0.4rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+.que.studylab .qtstl-steps li {
+    flex: 1;
+    padding-top: 0.3rem;
+    border-top: 4px solid var(--qtstl-line);
+    color: var(--qtstl-soft);
+    font-size: 0.875rem;
+}
+
+.que.studylab .qtstl-steps .qtstl-reached {
+    border-color: var(--qtstl-accent);
+}
+
+.que.studylab .qtstl-steps [aria-current] {
+    color: inherit;
+    font-weight: 700;
+}
+
+.que.studylab .qtstl-box {
+    padding: 1.5rem;
+    border: 1px solid var(--qtstl-line);
+    border-radius: 0.75rem;
+    background: var(--bs-body-bg, #fff);
+    color: var(--bs-body-color, #1d2125);
+}
+
+.que.studylab .qtstl-heading {
+    margin: 0 0 0.75rem;
+    font-size: 1.5rem;
+    outline: none;
+}
+
+.que.studylab .qtstl-subheading {
+    margin: 1.25rem 0 0.75rem;
+    font-size: 1.15rem;
+}
+
+.que.studylab .qtstl-small,
+.que.studylab .qtstl-foot {
+    color: var(--qtstl-soft);
+    font-size: 0.9rem;
+}
+
+.que.studylab .qtstl-foot {
+    margin: 0.75rem 0 0;
+    text-align: center;
+}
+
+.que.studylab .qtstl-workspace summary {
+    padding: 0.25rem 0;
+    color: var(--bs-link-color, #0f6cbf);
+    cursor: pointer;
+}
+
+.que.studylab .qtstl-note summary {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.que.studylab .qtstl-help {
+    margin-bottom: 0.75rem;
+}
+
+.que.studylab .qtstl-card {
+    display: flex;
+    gap: 0.9rem;
+    align-items: center;
+    width: 100%;
+    margin: 0 0 0.6rem;
+    padding: 0.8rem 1rem;
+    border: 2px solid var(--qtstl-line);
+    border-radius: 0.75rem;
+    background: transparent;
+    color: inherit;
+    text-align: start;
+}
+
+.que.studylab .qtstl-card:hover {
+    border-color: var(--qtstl-accent);
+}
+
+.que.studylab .qtstl-card:focus-visible {
+    outline: 3px solid var(--qtstl-accent);
+    outline-offset: 2px;
+}
+
+.que.studylab .qtstl-card[aria-pressed="true"] {
+    border-color: var(--qtstl-accent);
+    background: var(--qtstl-tint);
+    box-shadow: inset 0.3rem 0 0 var(--qtstl-accent);
+}
+
+.que.studylab .qtstl-card[aria-disabled="true"] {
+    border-style: dashed;
+    cursor: not-allowed;
+}
+
+.que.studylab .qtstl-card svg {
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+}
+
+.que.studylab .qtstl-card path {
+    fill: none;
+    stroke: var(--qtstl-accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.que.studylab .qtstl-words {
+    flex: 1;
+}
+
+.que.studylab .qtstl-words > * {
+    display: block;
+}
+
+.que.studylab .qtstl-words span,
+.que.studylab .qtstl-price {
+    color: var(--qtstl-soft);
+    font-size: 0.9rem;
+}
+
+.que.studylab .qtstl-card[aria-pressed="true"] span {
+    color: inherit;
+}
+
+.que.studylab .qtstl-nav {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    margin-top: 1.25rem;
+}
+
+.que.studylab .qtstl-main {
+    margin-inline-start: auto;
+    padding: 0.6rem 1.4rem;
+}
+
+.que.studylab .qtstl-message {
+    min-height: 1.5rem;
+    margin: 0.75rem 0 0;
+    text-align: end;
+}
+
+.que.studylab .qtstl-live {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.que.studylab .qtstl-note {
+    margin: 0.75rem 0;
+    padding: 0.9rem 1.1rem;
+    border-radius: 0.75rem;
+    background: var(--qtstl-tint);
+    color: var(--bs-body-color, #1d2125);
+}
+
+.que.studylab .qtstl-note .qtstl-small {
+    color: inherit;
+}
+
+.que.studylab .qtstl-note p:last-child {
+    margin-bottom: 0;
+}
+
+.que.studylab .qtstl-budget {
+    height: 0.6rem;
+    margin-top: 0.4rem;
+    border-radius: 0.3rem;
+    background: var(--qtstl-line);
+    overflow: hidden;
+}
+
+.que.studylab .qtstl-budget span {
+    display: block;
+    height: 100%;
+    background: var(--qtstl-accent);
+}
+
+.que.studylab .qtstl-number {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.que.studylab .qtstl-slider {
+    width: 100%;
+    height: 2.25rem;
+    accent-color: var(--qtstl-accent);
+}
+
+.que.studylab .qtstl-equals {
+    margin: 0 0 0.75rem;
+    padding-inline-start: 1.5rem;
+}
+
+.que.studylab .qtstl-equals legend {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.que.studylab .qtstl-plot svg,
+.que.studylab .qtstl-interval,
+.que.studylab .qtstl-curve {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.que.studylab .qtstl-group p {
+    margin: 0.5rem 0 0.25rem;
+}
+
+.que.studylab .qtstl-dots circle {
+    fill: var(--qtstl-accent);
+    fill-opacity: 0.55;
+}
+
+.que.studylab .qtstl-group1 .qtstl-dots circle {
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.2;
+}
+
+.que.studylab .qtstl-axis,
+.que.studylab .qtstl-mean,
+.que.studylab .qtstl-range {
+    fill: none;
+    stroke: currentcolor;
+}
+
+.que.studylab .qtstl-mean,
+.que.studylab .qtstl-range {
+    stroke-width: 3;
+}
+
+.que.studylab .qtstl-empty {
+    fill: none;
+    stroke: currentcolor;
+}
+
+.que.studylab .qtstl-bar,
+.que.studylab .qtstl-estimate {
+    fill: var(--qtstl-accent);
+}
+
+.que.studylab .qtstl-group1 .qtstl-bar {
+    fill: currentcolor;
+    fill-opacity: 0.45;
+}
+
+.que.studylab .qtstl-ends {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    font-size: 0.875rem;
+}
+
+.que.studylab .qtstl-interval text,
+.que.studylab .qtstl-curve text {
+    fill: currentcolor;
+    font-size: 14px;
+}
+
+.que.studylab .qtstl-matters {
+    fill: var(--qtstl-accent);
+    fill-opacity: 0.18;
+}
+
+.que.studylab .qtstl-bell {
+    fill: var(--qtstl-tint);
+    stroke: currentcolor;
+}
+
+.que.studylab .qtstl-line-truth,
+.que.studylab .qtstl-line-own {
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 3;
+}
+
+.que.studylab .qtstl-line-own {
+    stroke-dasharray: 5 4;
+}
+
+.que.studylab .qtstl-part {
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--qtstl-line);
+}
+
+.que.studylab .qtstl-part dd {
+    margin: 0;
+}
+
+.que.studylab .qtstl-outcome {
+    margin-inline-start: 0.5rem;
+    padding: 0.1rem 0.5rem;
+    border: 1px solid currentcolor;
+    border-radius: 0.5rem;
+    font-size: 0.85rem;
+}
+
+.que.studylab .qtstl-right {
+    border-width: 2px;
+}
+
+.que.studylab .qtstl-wrong {
+    border-style: dashed;
+}
+
+.qtstl-editor {
+    margin-bottom: 1rem;
+}
+
+.qtstl-editor summary {
+    padding: 0.5rem 0;
+    cursor: pointer;
+}
+
+.qtstl-editor fieldset {
+    margin-bottom: 1rem;
+}
+
+.qtstl-editor .qtstl-field {
+    display: grid;
+    grid-template-columns: minmax(10rem, 1fr) 2fr;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 0.4rem;
+}
+
+.qtstl-editor .qtstl-influence {
+    margin-bottom: 0.75rem;
+    padding: 0.75rem;
+    border: 1px solid var(--bs-border-color, #ced4da);
+    border-radius: 0.5rem;
+}
+
+@media (max-width: 575px) {
+    .que.studylab .qtstl-box {
+        padding: 1rem;
+    }
+
+    .que.studylab .qtstl-steps li {
+        font-size: 0;
+    }
+
+    .que.studylab .qtstl-steps [aria-current] {
+        flex: 2;
+        font-size: 0.875rem;
+    }
+
+    .que.studylab .qtstl-card {
+        flex-wrap: wrap;
+    }
+
+    .que.studylab .qtstl-price {
+        width: 100%;
+        padding-inline-start: 3.4rem;
+    }
+
+    .qtstl-editor .qtstl-field {
+        grid-template-columns: 1fr;
+    }
+}

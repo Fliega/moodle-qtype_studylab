@@ -1,0 +1,115 @@
+{
+    "version": 1,
+    "subject": "business",
+    "title": "New web page",
+    "story": {
+        "question": "Does a new page make more visitors buy?",
+        "background": "An online shop has designed a new product page. The owner wants to know whether more visitors buy something.",
+        "treatment": "the new page",
+        "treated": "New page",
+        "other": "Old page",
+        "nothing": "They see the old page.",
+        "placebo": "",
+        "units": "visitors",
+        "population": "all visitors of the shop",
+        "easy": "Take visitors who click on a banner",
+        "drawn": "Draw visitors at random over a month"
+    },
+    "variables": [
+        {
+            "id": "returning",
+            "name": "Has bought before",
+            "unit": "",
+            "kind": "binary",
+            "mean": 40,
+            "sd": 0,
+            "decimals": 0,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "time",
+            "name": "Minutes on the site",
+            "unit": "minutes",
+            "kind": "continuous",
+            "mean": 6,
+            "sd": 1.7,
+            "decimals": 1,
+            "causes": {
+                "returning": 0.4
+            },
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "phone",
+            "name": "Uses a phone",
+            "unit": "",
+            "kind": "binary",
+            "mean": 55,
+            "sd": 0,
+            "decimals": 0,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        }
+    ],
+    "outcome": {
+        "name": "Bought something",
+        "unit": "%",
+        "kind": "binary",
+        "mean": 30,
+        "sd": 0,
+        "decimals": 0,
+        "better": "higher",
+        "effect": 11,
+        "relevant": 10,
+        "causes": {
+            "returning": 12,
+            "phone": -4
+        },
+        "depends": {
+            "returning": 6
+        },
+        "stability": 0.6
+    },
+    "choosing": {
+        "base": 40,
+        "causes": {
+            "returning": 20
+        }
+    },
+    "volunteering": {
+        "base": 40,
+        "causes": {
+            "returning": 20
+        }
+    },
+    "distortion": {
+        "expectation": 0,
+        "observer": 0,
+        "trend": 12
+    },
+    "leaveout": [
+        "placebo"
+    ],
+    "impossible": {},
+    "prices": {
+        "random": 30,
+        "placebo": 30,
+        "participants": 10,
+        "both": 20,
+        "randomsample": 40
+    },
+    "budget": 1100,
+    "participants": {
+        "min": 20,
+        "max": 500,
+        "price": 1,
+        "start": 100
+    }
+}

@@ -1,0 +1,114 @@
+{
+    "version": 1,
+    "subject": "medicine",
+    "title": "Vaccine against a winter infection",
+    "story": {
+        "question": "Does a new vaccine prevent a winter infection?",
+        "background": "Every winter, many people in the region catch the same infection. A new vaccine is said to protect them.",
+        "treatment": "the vaccine",
+        "treated": "Vaccinated",
+        "other": "Not vaccinated",
+        "nothing": "They get no injection.",
+        "placebo": "An injection of salt water",
+        "units": "people",
+        "population": "all adults in the region",
+        "easy": "Ask for volunteers at the university",
+        "drawn": "Draw names from the register of the region"
+    },
+    "variables": [
+        {
+            "id": "age",
+            "name": "Age",
+            "unit": "years",
+            "kind": "continuous",
+            "mean": 45,
+            "sd": 14,
+            "decimals": 0,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "careful",
+            "name": "Washes hands often",
+            "unit": "",
+            "kind": "binary",
+            "mean": 50,
+            "sd": 0,
+            "decimals": 0,
+            "causes": {
+                "age": 10
+            },
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "contacts",
+            "name": "People met per day",
+            "unit": "",
+            "kind": "continuous",
+            "mean": 12,
+            "sd": 4,
+            "decimals": 0,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        }
+    ],
+    "outcome": {
+        "name": "Caught the infection",
+        "unit": "%",
+        "kind": "binary",
+        "mean": 40,
+        "sd": 0,
+        "decimals": 0,
+        "better": "lower",
+        "effect": -14,
+        "relevant": 12,
+        "causes": {
+            "careful": -9,
+            "contacts": 9
+        },
+        "depends": {
+            "contacts": 5
+        },
+        "stability": 0.6
+    },
+    "choosing": {
+        "base": 45,
+        "causes": {
+            "careful": 20,
+            "contacts": -10
+        }
+    },
+    "volunteering": {
+        "base": 40,
+        "causes": {
+            "careful": 15
+        }
+    },
+    "distortion": {
+        "expectation": 0,
+        "observer": -5,
+        "trend": 10
+    },
+    "leaveout": [],
+    "impossible": {},
+    "prices": {
+        "random": 40,
+        "placebo": 30,
+        "participants": 10,
+        "both": 20,
+        "randomsample": 40
+    },
+    "budget": 1100,
+    "participants": {
+        "min": 20,
+        "max": 500,
+        "price": 1,
+        "start": 100
+    }
+}

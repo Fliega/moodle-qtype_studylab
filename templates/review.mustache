@@ -1,0 +1,73 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template qtype_studylab/review
+
+    What a student did, after the question can no longer be answered.
+
+    Context variables required for this template:
+    * question - research question
+    * wasrun - whether a study was run
+    * rows - parts with name, given, outcome and outcometext
+    * marked - whether to tell what was right
+    * result - result of the comparison with difference and interval, or null
+    * groups - groups with label and text
+    * looks - names of the comparisons the student looked at
+    * severallooks - whether there was more than one
+    * announced - comparison that was announced, or null
+
+    Example context (json):
+    {
+        "question": "Does a new tablet lower blood pressure?",
+        "wasrun": true,
+        "marked": true,
+        "rows": [
+            {"name": "Plan: fair comparison", "given": "A draw decides.", "outcome": "right", "outcometext": "Right"}
+        ],
+        "result": {"difference": "Difference: -5.1 mmHg", "interval": "Between -7.2 and -3.0."},
+        "groups": [{"label": "With the tablet", "text": "average 145.0 mmHg (130 people)"}],
+        "looks": ["Compare the two groups"],
+        "severallooks": false,
+        "announced": null
+    }
+}}
+<div class="qtstl-review">
+    <p><strong>{{question}}</strong></p>
+    {{^wasrun}}<p>{{#str}}reviewnotrun, qtype_studylab{{/str}}</p>{{/wasrun}}
+    {{#wasrun}}
+        <div class="qtstl-note">
+            <strong>{{#str}}reviewresults, qtype_studylab{{/str}}</strong>
+            <ul>
+                {{#groups}}<li>{{label}}: {{text}}</li>{{/groups}}
+                {{#result}}<li>{{difference}}. {{interval}}</li>{{/result}}
+            </ul>
+            {{#severallooks}}
+                <strong>{{#str}}reviewlooks, qtype_studylab{{/str}}</strong>
+                <ol>{{#looks}}<li>{{.}}</li>{{/looks}}</ol>
+            {{/severallooks}}
+            {{#announced}}<p>{{#str}}reviewannounced, qtype_studylab, {{announced}}{{/str}}</p>{{/announced}}
+        </div>
+    {{/wasrun}}
+    <dl class="qtstl-parts">
+        {{#rows}}
+            <div class="qtstl-part">
+                <dt>{{name}}{{#outcome}} <span class="qtstl-outcome qtstl-{{outcome}}">{{outcometext}}</span>{{/outcome}}</dt>
+                <dd>{{given}}{{^given}}&ndash;{{/given}}</dd>
+            </div>
+        {{/rows}}
+    </dl>
+</div>

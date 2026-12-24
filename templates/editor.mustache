@@ -1,0 +1,37 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template qtype_studylab/editor
+
+    Fields for the details of a study in the editing form. The script fills them from the text field and writes back.
+
+    Context variables required for this template:
+    * uniqid - id of the element
+
+    Example context (json):
+    {
+        "uniqid": "qtstl1"
+    }
+}}
+<div id="{{uniqid}}" class="qtstl-editor" hidden>
+    <details>
+        <summary>{{#str}}editor:details, qtype_studylab{{/str}}</summary>
+        <div data-qtstl-fields></div>
+    </details>
+    <p><button type="button" class="btn btn-secondary" data-qtstl-check>{{#str}}editor:check, qtype_studylab{{/str}}</button></p>
+    <div data-qtstl-report aria-live="polite"></div>
+</div>

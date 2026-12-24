@@ -1,0 +1,113 @@
+{
+    "version": 1,
+    "subject": "biology",
+    "title": "Light and seeds",
+    "story": {
+        "question": "Do seeds germinate more often in the light?",
+        "background": "Some seeds need light to germinate, others need darkness. You have many trays with one seed each and one week of time.",
+        "treatment": "light",
+        "treated": "In the light",
+        "other": "In the dark",
+        "nothing": "They stay in the dark.",
+        "placebo": "",
+        "units": "seeds",
+        "population": "all seeds of the delivery",
+        "easy": "Take the seeds on top of the bag",
+        "drawn": "Mix the bag and draw seeds"
+    },
+    "variables": [
+        {
+            "id": "size",
+            "name": "Weight of the seed",
+            "unit": "mg",
+            "kind": "continuous",
+            "mean": 30,
+            "sd": 5,
+            "decimals": 1,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "warmth",
+            "name": "Temperature of the place",
+            "unit": "degrees",
+            "kind": "continuous",
+            "mean": 20,
+            "sd": 1.5,
+            "decimals": 1,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "fresh",
+            "name": "From this year",
+            "unit": "",
+            "kind": "binary",
+            "mean": 60,
+            "sd": 0,
+            "decimals": 0,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        }
+    ],
+    "outcome": {
+        "name": "Germinated",
+        "unit": "%",
+        "kind": "binary",
+        "mean": 50,
+        "sd": 0,
+        "decimals": 0,
+        "better": "higher",
+        "effect": 14,
+        "relevant": 12,
+        "causes": {
+            "warmth": 15,
+            "size": 5
+        },
+        "depends": {
+            "size": 6
+        },
+        "stability": 0.6
+    },
+    "choosing": {
+        "base": 45,
+        "causes": {
+            "warmth": 22
+        }
+    },
+    "volunteering": {
+        "base": 35,
+        "causes": {
+            "size": 20
+        }
+    },
+    "distortion": {
+        "expectation": 0,
+        "observer": 0,
+        "trend": 20
+    },
+    "leaveout": [
+        "placebo"
+    ],
+    "impossible": {},
+    "prices": {
+        "random": 40,
+        "placebo": 30,
+        "participants": 10,
+        "both": 20,
+        "randomsample": 40
+    },
+    "budget": 1100,
+    "participants": {
+        "min": 20,
+        "max": 500,
+        "price": 1,
+        "start": 100
+    }
+}

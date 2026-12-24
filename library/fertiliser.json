@@ -1,0 +1,114 @@
+{
+    "version": 1,
+    "subject": "biology",
+    "title": "Fertiliser and tomato plants",
+    "story": {
+        "question": "Does a new fertiliser make tomato plants grow taller?",
+        "background": "A garden centre sells a new fertiliser. You can grow tomato plants on many small plots and measure them after six weeks.",
+        "treatment": "the fertiliser",
+        "treated": "With fertiliser",
+        "other": "Without fertiliser",
+        "nothing": "They only get water.",
+        "placebo": "",
+        "units": "plots",
+        "population": "all plots of the farm",
+        "easy": "Take the plots next to the path",
+        "drawn": "Draw plots from a map of the farm"
+    },
+    "variables": [
+        {
+            "id": "light",
+            "name": "Hours of sun per day",
+            "unit": "hours",
+            "kind": "continuous",
+            "mean": 7,
+            "sd": 1.2,
+            "decimals": 1,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "soil",
+            "name": "Quality of the soil",
+            "unit": "points",
+            "kind": "continuous",
+            "mean": 50,
+            "sd": 10,
+            "decimals": 0,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "water",
+            "name": "Rain on the plot",
+            "unit": "mm",
+            "kind": "continuous",
+            "mean": 40,
+            "sd": 6,
+            "decimals": 0,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        }
+    ],
+    "outcome": {
+        "name": "Height of the plants",
+        "unit": "cm",
+        "kind": "continuous",
+        "mean": 80,
+        "sd": 9,
+        "decimals": 0,
+        "better": "higher",
+        "effect": 5,
+        "relevant": 4,
+        "causes": {
+            "light": 5,
+            "soil": 3
+        },
+        "depends": {
+            "light": 2.2
+        },
+        "stability": 0.3
+    },
+    "choosing": {
+        "base": 40,
+        "causes": {
+            "light": 20,
+            "soil": 8
+        }
+    },
+    "volunteering": {
+        "base": 30,
+        "causes": {
+            "light": 20
+        }
+    },
+    "distortion": {
+        "expectation": 0,
+        "observer": 0,
+        "trend": 22
+    },
+    "leaveout": [
+        "placebo"
+    ],
+    "impossible": {},
+    "prices": {
+        "random": 40,
+        "placebo": 30,
+        "participants": 10,
+        "both": 20,
+        "randomsample": 40
+    },
+    "budget": 350,
+    "participants": {
+        "min": 10,
+        "max": 300,
+        "price": 1,
+        "start": 50
+    }
+}

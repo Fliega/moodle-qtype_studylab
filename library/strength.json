@@ -1,0 +1,115 @@
+{
+    "version": 1,
+    "subject": "sport",
+    "title": "Strength training for older people",
+    "story": {
+        "question": "Does strength training help older people to keep their balance?",
+        "background": "Falls are dangerous in old age. A sports club offers strength training twice a week for three months.",
+        "treatment": "the training",
+        "treated": "With training",
+        "other": "Without training",
+        "nothing": "They live as before.",
+        "placebo": "Meetings with light stretching, equally often",
+        "units": "people",
+        "population": "everybody over 70 in the town",
+        "easy": "Ask members of the sports club",
+        "drawn": "Draw names from the town register"
+    },
+    "variables": [
+        {
+            "id": "age",
+            "name": "Age",
+            "unit": "years",
+            "kind": "continuous",
+            "mean": 77,
+            "sd": 5,
+            "decimals": 0,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "health",
+            "name": "Health score",
+            "unit": "points",
+            "kind": "continuous",
+            "mean": 60,
+            "sd": 11,
+            "decimals": 0,
+            "causes": {
+                "age": -0.4
+            },
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "walks",
+            "name": "Walks per week",
+            "unit": "walks",
+            "kind": "continuous",
+            "mean": 5,
+            "sd": 1.4,
+            "decimals": 0,
+            "causes": {
+                "health": 0.4
+            },
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        }
+    ],
+    "outcome": {
+        "name": "Seconds on one leg",
+        "unit": "seconds",
+        "kind": "continuous",
+        "mean": 15,
+        "sd": 5,
+        "decimals": 1,
+        "better": "higher",
+        "effect": 2.2,
+        "relevant": 1.8,
+        "causes": {
+            "age": -1,
+            "health": 2.6
+        },
+        "depends": {
+            "health": -1.1
+        },
+        "stability": 0.6
+    },
+    "choosing": {
+        "base": 40,
+        "causes": {
+            "health": 20
+        }
+    },
+    "volunteering": {
+        "base": 30,
+        "causes": {
+            "health": 20
+        }
+    },
+    "distortion": {
+        "expectation": 0.9,
+        "observer": 0.5,
+        "trend": -2
+    },
+    "leaveout": [],
+    "impossible": {},
+    "prices": {
+        "random": 40,
+        "placebo": 30,
+        "participants": 10,
+        "both": 20,
+        "randomsample": 40
+    },
+    "budget": 430,
+    "participants": {
+        "min": 10,
+        "max": 300,
+        "price": 1,
+        "start": 50
+    }
+}

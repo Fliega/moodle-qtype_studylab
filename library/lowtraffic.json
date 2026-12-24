@@ -1,0 +1,115 @@
+{
+    "version": 1,
+    "subject": "environment",
+    "title": "Low-traffic streets",
+    "story": {
+        "question": "Do low-traffic streets have cleaner air?",
+        "background": "A city can close some streets to through traffic. It wants to know whether the air in them becomes cleaner.",
+        "treatment": "the closure",
+        "treated": "Closed streets",
+        "other": "Open streets",
+        "nothing": "They stay open.",
+        "placebo": "",
+        "units": "streets",
+        "population": "all streets of the city",
+        "easy": "Take streets whose residents ask for it",
+        "drawn": "Draw streets from the city map"
+    },
+    "variables": [
+        {
+            "id": "cars",
+            "name": "Cars per hour",
+            "unit": "cars",
+            "kind": "continuous",
+            "mean": 210,
+            "sd": 60,
+            "decimals": 0,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "trees",
+            "name": "Trees per 100 m",
+            "unit": "trees",
+            "kind": "continuous",
+            "mean": 9,
+            "sd": 2.6,
+            "decimals": 0,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "width",
+            "name": "Width of the street",
+            "unit": "m",
+            "kind": "continuous",
+            "mean": 12,
+            "sd": 2.6,
+            "decimals": 1,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        }
+    ],
+    "outcome": {
+        "name": "Fine dust",
+        "unit": "units",
+        "kind": "continuous",
+        "mean": 24,
+        "sd": 5,
+        "decimals": 1,
+        "better": "lower",
+        "effect": -2.6,
+        "relevant": 2,
+        "causes": {
+            "cars": 3.2,
+            "trees": -1,
+            "width": -0.5
+        },
+        "depends": {
+            "trees": 1.1
+        },
+        "stability": 0.6
+    },
+    "choosing": {
+        "base": 40,
+        "causes": {
+            "cars": -22,
+            "trees": 8
+        }
+    },
+    "volunteering": {
+        "base": 35,
+        "causes": {
+            "trees": 20
+        }
+    },
+    "distortion": {
+        "expectation": 0,
+        "observer": 0,
+        "trend": -2.2
+    },
+    "leaveout": [
+        "placebo"
+    ],
+    "impossible": {},
+    "prices": {
+        "random": 40,
+        "placebo": 30,
+        "participants": 10,
+        "both": 20,
+        "randomsample": 40
+    },
+    "budget": 400,
+    "participants": {
+        "min": 10,
+        "max": 300,
+        "price": 1,
+        "start": 50
+    }
+}

@@ -1,0 +1,117 @@
+{
+    "version": 1,
+    "subject": "economics",
+    "title": "Job training and wages",
+    "story": {
+        "question": "Does a job training raise wages?",
+        "background": "The employment office pays for a training of three months. It wants to know whether people earn more a year later.",
+        "treatment": "the training",
+        "treated": "With training",
+        "other": "Without training",
+        "nothing": "They look for work as usual.",
+        "placebo": "",
+        "units": "people",
+        "population": "everybody registered at the office",
+        "easy": "Take those who ask for a place",
+        "drawn": "Draw names from the register of the office"
+    },
+    "variables": [
+        {
+            "id": "education",
+            "name": "Years at school",
+            "unit": "years",
+            "kind": "continuous",
+            "mean": 11,
+            "sd": 1.8,
+            "decimals": 0,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "experience",
+            "name": "Years of work",
+            "unit": "years",
+            "kind": "continuous",
+            "mean": 9,
+            "sd": 2.8,
+            "decimals": 0,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "drive",
+            "name": "Motivation score",
+            "unit": "points",
+            "kind": "continuous",
+            "mean": 50,
+            "sd": 10,
+            "decimals": 0,
+            "causes": {
+                "education": 0.3
+            },
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        }
+    ],
+    "outcome": {
+        "name": "Monthly wage",
+        "unit": "euros",
+        "kind": "continuous",
+        "mean": 2400,
+        "sd": 420,
+        "decimals": 0,
+        "better": "higher",
+        "effect": 190,
+        "relevant": 160,
+        "causes": {
+            "education": 150,
+            "experience": 90,
+            "drive": 140
+        },
+        "depends": {
+            "drive": 85
+        },
+        "stability": 0.6
+    },
+    "choosing": {
+        "base": 40,
+        "causes": {
+            "drive": 18,
+            "education": 8
+        }
+    },
+    "volunteering": {
+        "base": 35,
+        "causes": {
+            "drive": 20
+        }
+    },
+    "distortion": {
+        "expectation": 0,
+        "observer": 0,
+        "trend": 150
+    },
+    "leaveout": [
+        "placebo"
+    ],
+    "impossible": {},
+    "prices": {
+        "random": 40,
+        "placebo": 30,
+        "participants": 10,
+        "both": 20,
+        "randomsample": 40
+    },
+    "budget": 560,
+    "participants": {
+        "min": 10,
+        "max": 300,
+        "price": 1,
+        "start": 50
+    }
+}

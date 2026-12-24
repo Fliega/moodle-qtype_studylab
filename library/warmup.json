@@ -1,0 +1,116 @@
+{
+    "version": 1,
+    "subject": "sport",
+    "title": "Warm-up and injuries",
+    "story": {
+        "question": "Does a new warm-up prevent injuries?",
+        "background": "Young football players often get hurt. A trainer has put together a warm-up of ten minutes and hopes for fewer injuries in a season.",
+        "treatment": "the warm-up",
+        "treated": "With warm-up",
+        "other": "Without warm-up",
+        "nothing": "They train as before.",
+        "placebo": "",
+        "units": "players",
+        "population": "all young players of the league",
+        "easy": "Take teams of trainers who are interested",
+        "drawn": "Draw players from the list of the league"
+    },
+    "variables": [
+        {
+            "id": "minutes",
+            "name": "Playing time per week",
+            "unit": "minutes",
+            "kind": "continuous",
+            "mean": 150,
+            "sd": 40,
+            "decimals": 0,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "hurt",
+            "name": "Injured last season",
+            "unit": "",
+            "kind": "binary",
+            "mean": 35,
+            "sd": 0,
+            "decimals": 0,
+            "causes": {
+                "minutes": 8
+            },
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "fitness",
+            "name": "Fitness score",
+            "unit": "points",
+            "kind": "continuous",
+            "mean": 50,
+            "sd": 10,
+            "decimals": 0,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        }
+    ],
+    "outcome": {
+        "name": "Injured during the season",
+        "unit": "%",
+        "kind": "binary",
+        "mean": 42,
+        "sd": 0,
+        "decimals": 0,
+        "better": "lower",
+        "effect": -14,
+        "relevant": 12,
+        "causes": {
+            "minutes": 6,
+            "hurt": 15,
+            "fitness": -4
+        },
+        "depends": {
+            "fitness": 6
+        },
+        "stability": 0.6
+    },
+    "choosing": {
+        "base": 40,
+        "causes": {
+            "hurt": 20
+        }
+    },
+    "volunteering": {
+        "base": 35,
+        "causes": {
+            "fitness": 20
+        }
+    },
+    "distortion": {
+        "expectation": 0,
+        "observer": -4,
+        "trend": -12
+    },
+    "leaveout": [
+        "placebo"
+    ],
+    "impossible": {},
+    "prices": {
+        "random": 40,
+        "placebo": 30,
+        "participants": 10,
+        "both": 20,
+        "randomsample": 40
+    },
+    "budget": 1100,
+    "participants": {
+        "min": 20,
+        "max": 500,
+        "price": 1,
+        "start": 100
+    }
+}

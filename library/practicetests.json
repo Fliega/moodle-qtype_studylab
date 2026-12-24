@@ -1,0 +1,114 @@
+{
+    "version": 1,
+    "subject": "education",
+    "title": "Practice tests",
+    "story": {
+        "question": "Do practice tests improve exam results?",
+        "background": "A lecturer offers short practice tests every week. Students who use them seem to do better in the exam. Are the tests the reason?",
+        "treatment": "the practice tests",
+        "treated": "With practice tests",
+        "other": "Without practice tests",
+        "nothing": "They get no practice tests.",
+        "placebo": "Weekly summaries to read instead",
+        "units": "students",
+        "population": "all students of the course",
+        "easy": "Ask who would like to take part",
+        "drawn": "Draw names from the list of the course"
+    },
+    "variables": [
+        {
+            "id": "grade",
+            "name": "Average grade so far",
+            "unit": "points",
+            "kind": "continuous",
+            "mean": 65,
+            "sd": 9,
+            "decimals": 0,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "hours",
+            "name": "Hours of study per week",
+            "unit": "hours",
+            "kind": "continuous",
+            "mean": 6,
+            "sd": 1.6,
+            "decimals": 1,
+            "causes": {
+                "grade": 0.4
+            },
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "distance",
+            "name": "Way to the university",
+            "unit": "km",
+            "kind": "continuous",
+            "mean": 12,
+            "sd": 3.5,
+            "decimals": 0,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        }
+    ],
+    "outcome": {
+        "name": "Exam result",
+        "unit": "points",
+        "kind": "continuous",
+        "mean": 62,
+        "sd": 12,
+        "decimals": 0,
+        "better": "higher",
+        "effect": 5,
+        "relevant": 4,
+        "causes": {
+            "grade": 6,
+            "hours": 3
+        },
+        "depends": {
+            "grade": -2
+        },
+        "stability": 0.6
+    },
+    "choosing": {
+        "base": 45,
+        "causes": {
+            "hours": 18,
+            "grade": 8
+        }
+    },
+    "volunteering": {
+        "base": 35,
+        "causes": {
+            "grade": 18
+        }
+    },
+    "distortion": {
+        "expectation": 1.5,
+        "observer": 0,
+        "trend": 5
+    },
+    "leaveout": [],
+    "impossible": {},
+    "prices": {
+        "random": 40,
+        "placebo": 30,
+        "participants": 10,
+        "both": 20,
+        "randomsample": 40
+    },
+    "budget": 500,
+    "participants": {
+        "min": 10,
+        "max": 300,
+        "price": 1,
+        "start": 50
+    }
+}

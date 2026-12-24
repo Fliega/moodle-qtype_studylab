@@ -1,0 +1,115 @@
+{
+    "version": 1,
+    "subject": "environment",
+    "title": "Deposit on cups",
+    "story": {
+        "question": "Does a deposit make people bring their own cup?",
+        "background": "A university throws away thousands of paper cups. The cafe could charge a deposit in some of its queues.",
+        "treatment": "the deposit",
+        "treated": "With deposit",
+        "other": "Without deposit",
+        "nothing": "They pay as before.",
+        "placebo": "",
+        "units": "guests",
+        "population": "all guests of the cafe",
+        "easy": "Take guests of the morning",
+        "drawn": "Draw guests over the whole week"
+    },
+    "variables": [
+        {
+            "id": "green",
+            "name": "Member of a green group",
+            "unit": "",
+            "kind": "binary",
+            "mean": 30,
+            "sd": 0,
+            "decimals": 0,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "visits",
+            "name": "Visits per week",
+            "unit": "visits",
+            "kind": "continuous",
+            "mean": 5,
+            "sd": 1.4,
+            "decimals": 0,
+            "causes": {},
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        },
+        {
+            "id": "staff",
+            "name": "Works here",
+            "unit": "",
+            "kind": "binary",
+            "mean": 40,
+            "sd": 0,
+            "decimals": 0,
+            "causes": {
+                "visits": 10
+            },
+            "moved": 0,
+            "measurable": true,
+            "price": 10
+        }
+    ],
+    "outcome": {
+        "name": "Brought a cup",
+        "unit": "%",
+        "kind": "binary",
+        "mean": 32,
+        "sd": 0,
+        "decimals": 0,
+        "better": "higher",
+        "effect": 13,
+        "relevant": 11,
+        "causes": {
+            "green": 10,
+            "visits": 7
+        },
+        "depends": {
+            "visits": 6
+        },
+        "stability": 0.6
+    },
+    "choosing": {
+        "base": 40,
+        "causes": {
+            "green": 20
+        }
+    },
+    "volunteering": {
+        "base": 40,
+        "causes": {
+            "visits": 20
+        }
+    },
+    "distortion": {
+        "expectation": 0,
+        "observer": 0,
+        "trend": 10
+    },
+    "leaveout": [
+        "placebo"
+    ],
+    "impossible": {},
+    "prices": {
+        "random": 40,
+        "placebo": 30,
+        "participants": 10,
+        "both": 20,
+        "randomsample": 40
+    },
+    "budget": 1100,
+    "participants": {
+        "min": 20,
+        "max": 500,
+        "price": 1,
+        "start": 100
+    }
+}
