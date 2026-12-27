@@ -43,6 +43,7 @@ class analyse extends external_api {
             'usageid' => new external_value(PARAM_INT, 'Id of the question usage'),
             'slot' => new external_value(PARAM_INT, 'Slot of the question'),
             'analysis' => new external_value(PARAM_RAW, 'Kind and adjusted variables as JSON'),
+            'known' => new external_value(PARAM_INT, 'Number of the study the browser shows', VALUE_DEFAULT, null, NULL_ALLOWED),
         ]);
     }
 
@@ -52,16 +53,17 @@ class analyse extends external_api {
      * @param int $usageid Id of the question usage.
      * @param int $slot Slot of the question.
      * @param string $analysis Kind and adjusted variables as JSON.
+     * @param int|null $known Number of the study the browser shows.
      * @return array Result.
      */
-    public static function execute(int $usageid, int $slot, string $analysis): array {
+    public static function execute(int $usageid, int $slot, string $analysis, ?int $known = null): array {
         global $DB;
-        $params = ['usageid' => $usageid, 'slot' => $slot, 'analysis' => $analysis];
+        $params = ['usageid' => $usageid, 'slot' => $slot, 'analysis' => $analysis, 'known' => $known];
         $params = self::validate_parameters(self::execute_parameters(), $params);
         $contextid = $DB->get_field('question_usages', 'contextid', ['id' => $params['usageid']], MUST_EXIST);
         self::validate_context(\context::instance_by_id((int)$contextid));
         $raw = strlen($params['analysis']) > 8192 ? null : json_decode($params['analysis'], true, 5);
-        $view = study_desk::analyse($params['usageid'], $params['slot'], is_array($raw) ? $raw : []);
+        $view = study_desk::analyse($params['usageid'], $params['slot'], is_array($raw) ? $raw : [], $params['known']);
         return ['view' => json_encode($view)];
     }
 

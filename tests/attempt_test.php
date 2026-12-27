@@ -335,6 +335,64 @@ final class attempt_test extends \advanced_testcase {
     }
 
     /**
+     * The server tells the number of the study. A browser that missed an answer counts on from there, and its conclusion is kept.
+     */
+    public function test_a_page_that_is_behind_catches_up(): void {
+        $attempt = $this->start('announced');
+        $this->render($attempt);
+        $announced = ['kind' => 'groups', 'adjust' => []];
+        $answer = \qtype_studylab_test_helper::PLAN + ['announced' => $announced];
+        // The answer to the first request gets lost, and the student changes the plan.
+        $this->assertSame(1, $this->view('run_study', $attempt, ['answer' => $answer, 'known' => 0])['number']);
+        $answer['plan']['participants'] = 50;
+        $study = $this->view('run_study', $attempt, ['answer' => $answer, 'known' => 0]);
+        $this->assertSame(2, $study['number']);
+        // Lost again, but this time without a change.
+        $this->assertSame($study, $this->view('run_study', $attempt, ['answer' => $answer, 'known' => 0]));
+
+        $question = \question_engine::load_questions_usage_by_activity($attempt->get_uniqueid())->get_question(1);
+        // No study is left. A page that knows the second one is told so, a page that does not is asked to load again.
+        $answer['plan']['participants'] = 100;
+        $this->assertSame('error:norunsleft', $this->error('run_study', $attempt, ['answer' => $answer, 'known' => 2]));
+        $this->assertSame('error:outdated', $this->error('run_study', $attempt, ['answer' => $answer, 'known' => 1]));
+        $answer['plan']['participants'] = 50;
+
+        $conclusion = ['analysis' => $announced, 'evidence' => 'matters', 'study' => $study['number']];
+        $this->assertSame('matters', $question->clean_answer(json_encode($answer + $conclusion))['evidence']);
+    }
+
+    /**
+     * Another announcement is another study, also when the plan is the same.
+     */
+    public function test_a_changed_announcement_is_not_a_repeated_request(): void {
+        $attempt = $this->start('announced');
+        $this->render($attempt);
+        $answer = \qtype_studylab_test_helper::PLAN + ['announced' => ['kind' => 'groups', 'adjust' => []]];
+        $answer['plan']['measured'] = ['severity'];
+        $this->view('run_study', $attempt, ['answer' => $answer, 'known' => 0]);
+        $answer['announced'] = ['kind' => 'adjusted', 'adjust' => ['severity']];
+        $study = $this->view('run_study', $attempt, ['answer' => $answer, 'known' => 0]);
+        $this->assertSame([2, 0], [$study['number'], $study['runsleft']]);
+    }
+
+    /**
+     * A page that shows an earlier study is told so and gets no comparison of the data it does not show.
+     */
+    public function test_an_outdated_page_gets_no_comparison(): void {
+        $attempt = $this->start('announced');
+        $this->render($attempt);
+        $groups = ['kind' => 'groups', 'adjust' => []];
+        $answer = \qtype_studylab_test_helper::PLAN + ['announced' => $groups];
+        $this->view('run_study', $attempt, ['answer' => $answer, 'known' => 0]);
+        $this->view('analyse', $attempt, ['analysis' => $groups, 'known' => 1]);
+        $this->view('run_study', $attempt, ['answer' => $answer, 'known' => 1]);
+        $this->assertSame('error:outdated', $this->error('analyse', $attempt, ['analysis' => $groups, 'known' => 1]));
+        $this->assertSame('groups', $this->view('analyse', $attempt, ['analysis' => $groups, 'known' => 2])['kind']);
+        // Pages that were opened before the update do not send a number.
+        $this->assertSame('groups', $this->view('analyse', $attempt, ['analysis' => $groups])['kind']);
+    }
+
+    /**
      * Lists inside of lists are dropped without a PHP warning.
      */
     public function test_nested_lists_in_a_request(): void {

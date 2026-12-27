@@ -88,6 +88,7 @@ $string['error:missing'] = 'A text is missing: {$a}.';
 $string['error:noanalysis'] = 'This comparison is not possible with your study.';
 $string['error:nochoice'] = 'Each question needs at least one choice that is possible.';
 $string['error:norunsleft'] = 'You have run all the studies you may run.';
+$string['error:outdated'] = 'Another study was run for this question, perhaps in a second tab. Load this page again to see it. A conclusion drawn here does not count.';
 $string['error:participants'] = 'The numbers of participants must be in order (smallest, suggested, largest), from 5 to {$a}.';
 $string['error:planincomplete'] = 'The plan is not finished yet.';
 $string['error:price'] = 'Prices cannot be negative, and the budget must be above 0.';

@@ -102,6 +102,13 @@ Cases marked (automatic) are also covered by a unit or browser test.
 - [ ] TP-35 The attempt is open in two tabs. Submit it in the first and run a study in the second. "This question is no longer
   open" appears. (automatic)
 - [ ] TP-36 The time of the quiz runs out while the plan is open. The study can no longer be run. (automatic)
+- [ ] TP-37 As TP-30, but go back and change the plan before pressing the button again. The new study is shown. Finish the
+  conclusion, press *Next page* and come back: the conclusion is there. (partly automatic)
+- [ ] TP-38 Open the attempt in two tabs with a study that is already compared. Run another study in the second tab, then go on
+  with the conclusion in the first. "Another study was run for this question" appears above the steps, and a comparison is
+  refused with the same text. Load the page again: it shows the second study, and a conclusion is stored. (partly automatic)
+- [ ] TP-39 Finish a conclusion, press *Next page*, then *Back* of the browser. Run another study and finish the conclusion.
+  It is stored.
 
 ## Marking and reports, as a teacher
 

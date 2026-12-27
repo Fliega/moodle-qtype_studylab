@@ -11,6 +11,8 @@ Fixed for teachers:
 Fixed for students:
 
 * When the answer of the server got lost while a study was being run, trying again used up a second study or ended in "You have run all the studies you may run". The same study is now shown.
+* After such a lost answer, or when a study was run in a second tab, the page could count one study too few from then on, and every conclusion was thrown away when it was saved. The server now tells the number of the study. When no further study is allowed, the page asks to be loaded again and then shows the one that was run.
+* A page that shows an earlier study than the one that counts, for example in a second tab, says so and asks to load it again. Before, a conclusion drawn there was dropped without a word, and comparisons mixed the data of both studies.
 * A server that did not answer blocked the question until the page was loaded again. After 30 seconds there is now a message, and the student can try again.
 * When the session had ended, the next comparison led to the login page without a word. The page now stays and explains it.
 * After a second study, a page that was loaded again before the answer had been saved showed the conclusion about the first study as the one about the second.

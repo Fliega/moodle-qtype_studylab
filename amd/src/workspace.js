@@ -66,6 +66,13 @@ class Workspace {
         // This stays in the page when a step is drawn again; otherwise screen readers would miss what it says.
         this.live = el('div', {'class': 'qtstl-live', 'aria-live': 'polite'});
         root.append(this.live);
+        this.outdated = el('div', {'class': 'qtstl-outdated', role: 'alert'});
+        this.place.before(this.outdated);
+        // While the student was away, a study may have been run in another tab.
+        this.checked = false;
+        document.addEventListener('visibilitychange', () => {
+            this.checked = false;
+        });
         this.part = 0;
         this.step = 'question';
         if (this.study) {
@@ -575,9 +582,50 @@ class Workspace {
         } catch (error) {
             this.busy = false;
             const reason = cause(error);
-            this.tell(reason ? this.say(`error${reason}`) : this.say('failed', {reason: error.message}));
+            if (this.warn(error)) {
+                this.tell('');
+            } else {
+                this.tell(reason ? this.say(`error${reason}`) : this.say('failed', {reason: error.message}));
+            }
         }
         this.place.removeAttribute('aria-busy');
+        pending.resolve();
+    }
+
+    /**
+     * Tell the student that this page shows an earlier study than the one that counts.
+     *
+     * @param {Object} error What the server said.
+     * @return {Boolean} Whether that is the case.
+     */
+    warn(error) {
+        const outdated = error.errorcode === 'error:outdated';
+        if (outdated) {
+            this.outdated.textContent = error.message;
+        }
+        return outdated;
+    }
+
+    /**
+     * Find out whether the conclusion is about the latest study: once, and again when the student comes back to the page.
+     *
+     * @return {Promise}
+     */
+    async check() {
+        if (this.checked) {
+            return;
+        }
+        this.checked = true;
+        const pending = new Pending('qtype_studylab/check');
+        const {usageid, slot} = this.config;
+        const {kind, adjust} = this.answer.analysis;
+        try {
+            await request('qtype_studylab_analyse', {usageid, slot, analysis: JSON.stringify({kind, adjust}), known: this.studies});
+        } catch (error) {
+            // Other faults do no harm here, the activity saves the conclusion. The next choice asks again.
+            this.checked = false;
+            this.warn(error);
+        }
         pending.resolve();
     }
 
@@ -590,7 +638,9 @@ class Workspace {
         this.tidy();
         return this.ask('run_study', {answer: JSON.stringify(this.answer), known: this.studies}, (study) => {
             this.study = study;
-            this.studies++;
+            // The server counts: a study whose answer got lost, or one of another tab, is missing here.
+            this.studies = study.number;
+            this.outdated.textContent = '';
             this.runsleft = study.runsleft;
             this.analysis = null;
             this.kind = null;
@@ -662,7 +712,7 @@ class Workspace {
             this.refresh(key);
             return;
         }
-        this.ask('analyse', {analysis: JSON.stringify({kind, adjust})}, (analysis) => {
+        this.ask('analyse', {analysis: JSON.stringify({kind, adjust}), known: this.studies}, (analysis) => {
             this.kind = kind;
             this.adjust = adjust;
             this.analysis = analysis;
@@ -733,6 +783,7 @@ class Workspace {
                     this.answer[question.name] = several ? this.weaknesses(chosen, value) : value;
                     this.save();
                     this.refresh(value);
+                    this.check();
                 })),
             this.buttons(back, this.say('next'), () => (chosen.length
                 ? this.go('conclude', this.part + 1) : this.tell(this.say('chooseone')))),

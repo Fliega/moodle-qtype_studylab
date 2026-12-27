@@ -117,15 +117,18 @@ final class study_desk {
             $number = count($runs) + 1;
             $view = new view($definition);
             $isknown = $known === null || $known >= count($runs);
-            if (!$isknown && $question->clean_answer(json_encode($raw))['plan'] == $runs[$number - 1]['plan']) {
+            $answer = $question->clean_answer(json_encode($raw));
+            $last = $runs[$number - 1] ?? ['plan' => null];
+            $issame = $answer['plan'] == $last['plan'] && ($answer['announced'] ?? null) == ($last['announced'] ?? null);
+            if (!$isknown && $issame) {
                 // The study was run, but the answer did not reach the browser. It must not cost the student a second one.
                 return $view->study($question->current_study(), (bool)$question->allowdownload)
-                    + ['runsleft' => $question->runs - $number + 1];
+                    + ['runsleft' => $question->runs - $number + 1, 'number' => $number - 1];
             }
             if ($number > $question->runs) {
-                throw new \moodle_exception('error:norunsleft', 'qtype_studylab');
+                // A page that does not know the last study has to be loaded again to show it.
+                throw new \moodle_exception($isknown ? 'error:norunsleft' : 'error:outdated', 'qtype_studylab');
             }
-            $answer = $question->clean_answer(json_encode($raw));
             $plan = $answer['plan'];
             if (plan::missing($definition, $plan) !== null || ($question->planfirst && empty($answer['announced']))) {
                 throw new \moodle_exception('error:planincomplete', 'qtype_studylab');
@@ -139,7 +142,7 @@ final class study_desk {
             \question_engine::save_questions_usage_by_activity($quba);
             study_run::from_attempt($qa, $quba->get_owning_context(), $number)->trigger();
             return $view->study($question->study($plan, $number), (bool)$question->allowdownload)
-                + ['runsleft' => $question->runs - $number];
+                + ['runsleft' => $question->runs - $number, 'number' => $number];
         });
     }
 
@@ -149,16 +152,21 @@ final class study_desk {
      * @param int $usageid Id of the question usage.
      * @param int $slot Slot of the question.
      * @param array $raw Analysis from the browser.
+     * @param int|null $known Number of the study the browser shows.
      * @return array What the student sees.
      * @throws \moodle_exception If this is not possible.
      */
-    public static function analyse(int $usageid, int $slot, array $raw): array {
-        return self::locked($usageid, $slot, static function (\question_usage_by_activity $quba) use ($slot, $raw): array {
+    public static function analyse(int $usageid, int $slot, array $raw, ?int $known = null): array {
+        return self::locked($usageid, $slot, static function (\question_usage_by_activity $quba) use ($slot, $raw, $known): array {
             $qa = $quba->get_question_attempt($slot);
             /** @var \qtype_studylab_question $question */
             $question = $qa->get_question();
             $runs = self::runs($qa->get_step(0));
             $number = count($runs);
+            if ($known !== null && $known !== $number) {
+                // Another study was run in a second tab. The page shows data that no longer count.
+                throw new \moodle_exception('error:outdated', 'qtype_studylab');
+            }
             $analysis = $runs ? analysis::clean($runs[$number]['plan'], $raw) : null;
             if ($analysis === null) {
                 throw new \moodle_exception('error:noanalysis', 'qtype_studylab');

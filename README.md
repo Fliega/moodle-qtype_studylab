@@ -65,11 +65,11 @@ Methods: Welch and paired t test, difference of proportions with Newcombe interv
 
 | What | How much, version 1.0.1 |
 | --- | --- |
-| Unit tests | 89 tests with 519 checks on Moodle 5.3 (PostgreSQL and MariaDB) and Moodle 4.5 (PostgreSQL) |
+| Unit tests | 92 tests with 542 checks on Moodle 5.3 (PostgreSQL and MariaDB) and Moodle 4.5 (PostgreSQL) |
 | Browser tests | 6 scenarios with 166 steps in Chrome on Moodle 5.3, with accessibility checks |
 | Statistics | 2,289 results of all templates and kinds of comparison compared with a separate calculation: difference, interval and p value agree |
 | Trial with realistic data | 300 students, all 20 templates, two quizzes with 300 attempts each: marks, reports, regrading, backup and two restores, copy, course reset, export and deletion of personal data |
-| Outages | Slow, refusing and hanging server, lost answer and ended session, for students and in the editing form |
+| Outages | Slow, refusing and hanging server, lost answer and ended session, for students and in the editing form; one attempt in two tabs and after *Back* of the browser |
 | Update | Update from 1.0.0 with 200 attempts made by it: data, answers and marks the same |
 | Security | Pages, reports and web services called as manager, teacher, tutor of one group, teacher without a group, student and visitor |
 
