@@ -22,7 +22,7 @@
     Context variables required for this template:
     * effect - sentence about the real effect
     * average - sentence about many repeated studies, if a study was run
-    * curve - drawing of repeated studies with points, truth, own and zero, if a study was run
+    * curve - drawing of repeated studies with points, truth, own and zero, and the sides of the labels, if a study was run
     * causes - sentences about what else moved the numbers
     * weaknesses - weaknesses of the study
     * fits - conclusion that fits the data of the student, if a study was run
@@ -33,7 +33,8 @@
     {
         "effect": "In truth, the tablet changes the outcome by -5.0 mmHg.",
         "average": "If you repeated your study many times, the results would be around -5.0.",
-        "curve": {"points": "30,110 300,25 570,110", "truth": 300, "own": 280, "zero": 560},
+        "curve": {"points": "30,110 300,25 570,110", "truth": 300, "own": 280, "zero": 560,
+            "truthside": "middle", "ownside": "middle", "zeroside": "end"},
         "causes": ["The outcome also changes with time."],
         "weaknesses": ["Too few people."],
         "fits": ["There is a difference, and it is large enough to matter"],
@@ -50,11 +51,11 @@
             <polyline points="{{points}}" class="qtstl-bell"></polyline>
             <path d="M20 110H580" class="qtstl-axis"></path>
             <path d="M{{zero}} 104V116" class="qtstl-axis"></path>
-            <text x="{{zero}}" y="143" text-anchor="middle">{{#str}}zeroline, qtype_studylab{{/str}}</text>
+            <text x="{{zero}}" y="143" text-anchor="{{zeroside}}" class="qtstl-label-zero">{{#str}}zeroline, qtype_studylab{{/str}}</text>
             <path d="M{{truth}} 18V116" class="qtstl-line-truth"></path>
-            <text x="{{truth}}" y="14" text-anchor="middle">{{#str}}truthline, qtype_studylab{{/str}}</text>
+            <text x="{{truth}}" y="14" text-anchor="{{truthside}}">{{#str}}truthline, qtype_studylab{{/str}}</text>
             <path d="M{{own}} 40V116" class="qtstl-line-own"></path>
-            <text x="{{own}}" y="129" text-anchor="middle">{{#str}}ownline, qtype_studylab{{/str}}</text>
+            <text x="{{own}}" y="129" text-anchor="{{ownside}}" class="qtstl-label-own">{{#str}}ownline, qtype_studylab{{/str}}</text>
         </svg>
     {{/curve}}
     {{#average}}<p>{{average}}</p>{{/average}}

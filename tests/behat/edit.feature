@@ -30,6 +30,34 @@ Feature: Create a study design question
     And I press "id_submitbutton"
     And I should see "Blood pressure tablet"
 
+  Scenario: The weights of the parts stay when a question is edited again
+    Given the following "questions" exist:
+      | questioncategory | qtype    | name  | template      |
+      | Tests            | studylab | Study | bloodpressure |
+    And I am on the "Study" "core_question > edit" page logged in as "teacher"
+    And I expand all fieldsets
+    And I set the field "Question name" to "Edited study"
+    And I set the field "weights[fair]" to "60"
+    And I set the field "weights[weak]" to "0"
+    And I press "id_submitbutton"
+    When I am on the "Edited study" "core_question > edit" page
+    Then the field "weights[fair]" matches value "60"
+    And the field "weights[weak]" matches value "0"
+    And the field "weights[people]" matches value "15"
+
+  Scenario: An own question text is not replaced by a template without asking
+    Given I am on the "Quiz" "mod_quiz > question bank" page logged in as "teacher"
+    And I press "Create a new question ..."
+    And I set the field "Design a study" to "1"
+    And I click on "Add" "button" in the "Choose a question type to add" "dialogue"
+    When I set the field "Template" to "New web page"
+    Then the field "Question name" matches value "New web page"
+    And I set the field "Question name" to "My own study"
+    And I set the field "Template" to "Coffee and concentration"
+    And I click on "Cancel" "button" in the "Template" "dialogue"
+    And the field "Question name" matches value "My own study"
+    And the field "Template" matches value "New web page"
+
   Scenario: A teacher takes another template, checks it and changes the effect
     Given the following "questions" exist:
       | questioncategory | qtype    | name  | template      |

@@ -22,10 +22,10 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-import {call} from 'core/ajax';
 import Pending from 'core/pending';
 import {el, svg} from 'qtype_studylab/dom';
 import * as plot from 'qtype_studylab/plot';
+import {request, cause} from 'qtype_studylab/request';
 
 const STEPS = ['question', 'plan', 'run', 'look', 'conclude'];
 
@@ -60,11 +60,21 @@ class Workspace {
         this.study = this.config.study;
         this.analysis = this.config.analysis;
         this.runsleft = this.config.runsleft;
+        this.studies = this.config.studies;
         this.adjust = this.answer.analysis?.adjust ?? [];
         this.kind = this.answer.analysis?.kind;
         // This stays in the page when a step is drawn again; otherwise screen readers would miss what it says.
         this.live = el('div', {'class': 'qtstl-live', 'aria-live': 'polite'});
         root.append(this.live);
+        this.outdated = el('div', {'class': 'qtstl-outdated', role: 'alert'});
+        this.place.before(this.outdated);
+        // While the student was away, a study may have been run in another tab, or in a window beside this one that stays visible.
+        const away = () => {
+            this.checked = false;
+        };
+        away();
+        document.addEventListener('visibilitychange', away);
+        window.addEventListener('focus', away);
         this.part = 0;
         this.step = 'question';
         if (this.study) {
@@ -91,7 +101,7 @@ class Workspace {
      * Write the answer into the form, where the activity saves it.
      */
     save() {
-        this.input.value = JSON.stringify(this.answer);
+        this.input.value = JSON.stringify({...this.answer, study: this.studies});
         this.input.dispatchEvent(new Event('change', {bubbles: true}));
     }
 
@@ -568,15 +578,56 @@ class Workspace {
         this.place.setAttribute('aria-busy', 'true');
         try {
             const {usageid, slot} = this.config;
-            const [request] = call([{methodname: `qtype_studylab_${method}`, args: {usageid, slot, ...args}}]);
-            const result = JSON.parse((await request).view);
+            const result = JSON.parse((await request(`qtype_studylab_${method}`, {usageid, slot, ...args})).view);
             this.busy = false;
             use(result);
         } catch (error) {
             this.busy = false;
-            this.tell(this.say('failed', {reason: error.message}));
+            const reason = cause(error);
+            if (this.warn(error)) {
+                this.tell('');
+            } else {
+                this.tell(reason ? this.say(`error${reason}`) : this.say('failed', {reason: error.message}));
+            }
         }
         this.place.removeAttribute('aria-busy');
+        pending.resolve();
+    }
+
+    /**
+     * Tell the student that this page shows an earlier study than the one that counts.
+     *
+     * @param {Object} error What the server said.
+     * @return {Boolean} Whether that is the case.
+     */
+    warn(error) {
+        const outdated = error.errorcode === 'error:outdated';
+        if (outdated) {
+            this.outdated.textContent = error.message;
+        }
+        return outdated;
+    }
+
+    /**
+     * Find out whether the conclusion is about the latest study: once, and again when the student comes back to the page.
+     *
+     * @return {Promise}
+     */
+    async check() {
+        if (this.checked) {
+            return;
+        }
+        this.checked = true;
+        const pending = new Pending('qtype_studylab/check');
+        const {usageid, slot} = this.config;
+        const {kind, adjust} = this.answer.analysis;
+        try {
+            await request('qtype_studylab_analyse', {usageid, slot, analysis: JSON.stringify({kind, adjust}), known: this.studies});
+        } catch (error) {
+            // Other faults do no harm here, the activity saves the conclusion. The next choice asks again.
+            this.checked = false;
+            this.warn(error);
+        }
         pending.resolve();
     }
 
@@ -587,8 +638,11 @@ class Workspace {
      */
     run() {
         this.tidy();
-        return this.ask('run_study', {answer: JSON.stringify(this.answer)}, (study) => {
+        return this.ask('run_study', {answer: JSON.stringify(this.answer), known: this.studies}, (study) => {
             this.study = study;
+            // The server counts: a study whose answer got lost, or one of another tab, is missing here.
+            this.studies = study.number;
+            this.outdated.textContent = '';
             this.runsleft = study.runsleft;
             this.analysis = null;
             this.kind = null;
@@ -651,16 +705,18 @@ class Workspace {
         if (this.busy) {
             return;
         }
-        this.kind = kind;
-        this.adjust = adjust;
         if (kind === 'adjusted' && !adjust.length) {
+            this.kind = kind;
+            this.adjust = adjust;
             this.analysis = null;
             delete this.answer.analysis;
             this.save();
             this.refresh(key);
             return;
         }
-        this.ask('analyse', {analysis: JSON.stringify({kind, adjust})}, (analysis) => {
+        this.ask('analyse', {analysis: JSON.stringify({kind, adjust}), known: this.studies}, (analysis) => {
+            this.kind = kind;
+            this.adjust = adjust;
             this.analysis = analysis;
             this.answer.analysis = {kind: analysis.kind, adjust: analysis.adjust};
             this.save();
@@ -729,6 +785,7 @@ class Workspace {
                     this.answer[question.name] = several ? this.weaknesses(chosen, value) : value;
                     this.save();
                     this.refresh(value);
+                    this.check();
                 })),
             this.buttons(back, this.say('next'), () => (chosen.length
                 ? this.go('conclude', this.part + 1) : this.tell(this.say('chooseone')))),
@@ -743,6 +800,8 @@ class Workspace {
     evidence() {
         return el('div', {'class': 'qtstl-note'}, el('p', {}, this.analysis.difference, '. ', this.analysis.interval),
             plot.interval(this.analysis, this.config.relevantvalue, this.say('mattersaxis')),
+            // Small screens have no room for this label inside of the drawing.
+            el('p', {'class': 'qtstl-key', 'aria-hidden': 'true'}, this.say('mattersaxis')),
             el('p', {'class': 'qtstl-small'}, this.config.relevant));
     }
 

@@ -186,7 +186,7 @@ final class review {
      * @param float $bias Average error.
      * @param float $error Standard error.
      * @param result $result Result of the student.
-     * @return array Positions for a drawing of 600 by 150.
+     * @return array Positions for a drawing of 600 by 150, and on which side of its position each label is written.
      */
     private function curve(float $truth, float $bias, float $error, result $result): array {
         $centre = $truth + $bias;
@@ -198,11 +198,16 @@ final class review {
             $z = -3.5 + 7 * $i / self::CURVE;
             $points[] = $x($centre + $z * $error) . ',' . round(110 - 85 * exp(-$z * $z / 2), 1);
         }
+        // A label near an edge goes towards the middle, so it is not cut off.
+        $side = static fn(float $position): string => $position < 120 ? 'start' : ($position > 480 ? 'end' : 'middle');
         return [
             'points' => implode(' ', $points),
             'truth' => $x($truth),
             'own' => $x($result->difference),
             'zero' => $x(0.0),
+            'truthside' => $side($x($truth)),
+            'ownside' => $side($x($result->difference)),
+            'zeroside' => $side($x(0.0)),
         ];
     }
 }

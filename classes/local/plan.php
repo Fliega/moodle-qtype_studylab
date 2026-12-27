@@ -70,7 +70,7 @@ final class plan {
                 $plan[$choice] = $value;
             }
         }
-        $measured = is_array($raw['measured'] ?? null) ? $raw['measured'] : [];
+        $measured = array_filter(is_array($raw['measured'] ?? null) ? $raw['measured'] : [], 'is_string');
         $twogroups = ($plan['structure'] ?? '') !== 'beforeafter';
         $plan['measured'] = $twogroups ? array_values(array_intersect(self::measurable($definition), $measured)) : [];
         if (is_numeric($raw['participants'] ?? null)) {

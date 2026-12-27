@@ -243,6 +243,8 @@ final class attempt_test extends \advanced_testcase {
         $this->assertCount(1, study_desk::analyses($quba->get_question_attempt(1), 1));
         $html = $this->render($attempt, true);
         $this->assertStringContainsString('In truth', $html);
+        // The tablet lowers the blood pressure, so "no difference" is at the right edge and has to be written to the left.
+        $this->assertStringContainsString('text-anchor="end" class="qtstl-label-zero"', $html);
         $this->assertStringContainsString('What you can conclude from your data', $html);
         $this->assertStringContainsString('qtstl-right', $html);
     }
@@ -275,7 +277,9 @@ final class attempt_test extends \advanced_testcase {
         $this->render($attempt);
         $this->view('run_study', $attempt, ['answer' => \qtype_studylab_test_helper::PLAN]);
         $right = $this->conclusion($attempt, ['kind' => 'adjusted', 'adjust' => ['severity']]);
-        $wrong = ['evidence' => 'nodifference'] + $right;
+        // The data differ in every attempt, so "no difference" can be the right statement.
+        $isdifferent = in_array($right['evidence'], ['matters', 'unclear'], true);
+        $wrong = ['evidence' => $isdifferent ? 'nodifference' : 'matters'] + $right;
         $steps = [['answer' => json_encode($wrong), '-submit' => 1]];
         if ($tryagain) {
             $steps[] = ['-tryagain' => 1];
@@ -311,6 +315,134 @@ final class attempt_test extends \advanced_testcase {
         $qa = $this->finish($attempt, \qtype_studylab_test_helper::PLAN);
         $this->assertLessThan(0.05, $qa->get_fraction());
         $this->assertSame('ownchoice', $qa->get_question()->current_study()->plan['structure']);
+    }
+
+    /**
+     * When the answer of the server is lost, trying again shows the same study and does not cost a second one.
+     */
+    public function test_a_repeated_request_gets_the_same_study(): void {
+        $attempt = $this->start('announced');
+        $this->render($attempt);
+        $answer = \qtype_studylab_test_helper::PLAN + ['announced' => ['kind' => 'groups', 'adjust' => []]];
+        $first = $this->view('run_study', $attempt, ['answer' => $answer, 'known' => 0]);
+        $again = $this->view('run_study', $attempt, ['answer' => $answer, 'known' => 0]);
+        $this->assertSame($first, $again);
+        $this->assertSame(1, $again['runsleft']);
+        // A page that knows the first study asks for another one, also with the same plan.
+        $second = $this->view('run_study', $attempt, ['answer' => $answer, 'known' => 1]);
+        $this->assertSame(0, $second['runsleft']);
+        $this->assertNotSame($first['groups'], $second['groups']);
+        $answer['plan']['participants'] = 50;
+        $this->assertSame('error:norunsleft', $this->error('run_study', $attempt, ['answer' => $answer, 'known' => 2]));
+    }
+
+    /**
+     * The server tells the number of the study. A browser that missed an answer counts on from there, and its conclusion is kept.
+     */
+    public function test_a_page_that_is_behind_catches_up(): void {
+        $attempt = $this->start('announced');
+        $this->render($attempt);
+        $announced = ['kind' => 'groups', 'adjust' => []];
+        $answer = \qtype_studylab_test_helper::PLAN + ['announced' => $announced];
+        // The answer to the first request gets lost, and the student changes the plan.
+        $this->assertSame(1, $this->view('run_study', $attempt, ['answer' => $answer, 'known' => 0])['number']);
+        $answer['plan']['participants'] = 50;
+        $study = $this->view('run_study', $attempt, ['answer' => $answer, 'known' => 0]);
+        $this->assertSame(2, $study['number']);
+        // Lost again, but this time without a change.
+        $this->assertSame($study, $this->view('run_study', $attempt, ['answer' => $answer, 'known' => 0]));
+
+        $question = \question_engine::load_questions_usage_by_activity($attempt->get_uniqueid())->get_question(1);
+        // No study is left. A page that knows the second one is told so, a page that does not is asked to load again.
+        $answer['plan']['participants'] = 100;
+        $this->assertSame('error:norunsleft', $this->error('run_study', $attempt, ['answer' => $answer, 'known' => 2]));
+        $this->assertSame('error:outdated', $this->error('run_study', $attempt, ['answer' => $answer, 'known' => 1]));
+        $answer['plan']['participants'] = 50;
+
+        $conclusion = ['analysis' => $announced, 'evidence' => 'matters', 'study' => $study['number']];
+        $this->assertSame('matters', $question->clean_answer(json_encode($answer + $conclusion))['evidence']);
+    }
+
+    /**
+     * Another announcement is another study, also when the plan is the same.
+     */
+    public function test_a_changed_announcement_is_not_a_repeated_request(): void {
+        $attempt = $this->start('announced');
+        $this->render($attempt);
+        $answer = \qtype_studylab_test_helper::PLAN + ['announced' => ['kind' => 'groups', 'adjust' => []]];
+        $answer['plan']['measured'] = ['severity'];
+        $this->view('run_study', $attempt, ['answer' => $answer, 'known' => 0]);
+        $answer['announced'] = ['kind' => 'adjusted', 'adjust' => ['severity']];
+        $study = $this->view('run_study', $attempt, ['answer' => $answer, 'known' => 0]);
+        $this->assertSame([2, 0], [$study['number'], $study['runsleft']]);
+    }
+
+    /**
+     * A page that shows an earlier study is told so and gets no comparison of the data it does not show.
+     */
+    public function test_an_outdated_page_gets_no_comparison(): void {
+        $attempt = $this->start('announced');
+        $this->render($attempt);
+        $groups = ['kind' => 'groups', 'adjust' => []];
+        $answer = \qtype_studylab_test_helper::PLAN + ['announced' => $groups];
+        $this->view('run_study', $attempt, ['answer' => $answer, 'known' => 0]);
+        $this->view('analyse', $attempt, ['analysis' => $groups, 'known' => 1]);
+        $this->view('run_study', $attempt, ['answer' => $answer, 'known' => 1]);
+        $this->assertSame('error:outdated', $this->error('analyse', $attempt, ['analysis' => $groups, 'known' => 1]));
+        $this->assertSame('groups', $this->view('analyse', $attempt, ['analysis' => $groups, 'known' => 2])['kind']);
+        // Pages that were opened before the update do not send a number.
+        $this->assertSame('groups', $this->view('analyse', $attempt, ['analysis' => $groups])['kind']);
+    }
+
+    /**
+     * Lists inside of lists are dropped without a PHP warning.
+     */
+    public function test_nested_lists_in_a_request(): void {
+        $attempt = $this->start();
+        $this->render($attempt);
+        $answer = \qtype_studylab_test_helper::PLAN;
+        $answer['plan']['measured'] = [['severity'], 'severity', 7];
+        $study = $this->view('run_study', $attempt, ['answer' => $answer]);
+        $this->assertSame(['severity'], $study['plan']['measured']);
+        $analysis = ['kind' => 'adjusted', 'adjust' => [['severity'], 'severity']];
+        $this->assertSame(['severity'], $this->view('analyse', $attempt, ['analysis' => $analysis])['adjust']);
+    }
+
+    /**
+     * A conclusion about the first study is not taken for one about the second.
+     */
+    public function test_a_conclusion_belongs_to_its_study(): void {
+        $attempt = $this->start('announced');
+        $this->render($attempt);
+        $announced = ['kind' => 'groups', 'adjust' => []];
+        $answer = \qtype_studylab_test_helper::PLAN + ['announced' => $announced];
+        $this->view('run_study', $attempt, ['answer' => $answer]);
+        $answer += ['analysis' => $announced, 'reading' => 'a', 'evidence' => 'matters', 'cause' => 'cause', 'reach' => 'all',
+            'weak' => ['none'], 'study' => 1];
+        $quba = \question_engine::load_questions_usage_by_activity($attempt->get_uniqueid());
+        $this->assertTrue($quba->get_question(1)->is_complete_response(['answer' => json_encode($answer)]));
+        $this->view('run_study', $attempt, ['answer' => $answer]);
+        $question = \question_engine::load_questions_usage_by_activity($attempt->get_uniqueid())->get_question(1);
+        $this->assertArrayNotHasKey('evidence', $question->get_answer(['answer' => json_encode($answer)]));
+        $this->assertFalse($question->is_complete_response(['answer' => json_encode($answer)]));
+        $this->assertTrue($question->is_complete_response(['answer' => json_encode(['study' => 2] + $answer)]));
+        // Answers stored by version 1.0.0 do not name the study.
+        unset($answer['study']);
+        $this->assertTrue($question->is_complete_response(['answer' => json_encode($answer)]));
+    }
+
+    /**
+     * Switching the announcement on later costs nobody marks who could not announce anything.
+     */
+    public function test_announcement_switched_on_later(): void {
+        $attempt = $this->start();
+        $this->render($attempt);
+        $this->view('run_study', $attempt, ['answer' => \qtype_studylab_test_helper::PLAN]);
+        $answer = $this->conclusion($attempt, ['kind' => 'adjusted', 'adjust' => ['severity']]);
+        $question = \question_engine::load_questions_usage_by_activity($attempt->get_uniqueid())->get_question(1);
+        $before = $question->grade_parts(['answer' => json_encode($answer)]);
+        $question->planfirst = 1;
+        $this->assertSame($before, $question->grade_parts(['answer' => json_encode($answer)]));
     }
 
     public function test_plan_without_a_run_earns_marks_for_the_plan_only(): void {
