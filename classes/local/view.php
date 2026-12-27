@@ -100,7 +100,7 @@ final class view {
         $choices = [];
         foreach (plan::CHOICES as $name => $values) {
             $options = [];
-            foreach (array_diff($values, $this->definition['leaveout']) as $value) {
+            foreach ($this->mixed($name, array_diff($values, $this->definition['leaveout'])) as $value) {
                 $options[] = [
                     'value' => $value,
                     'title' => $this->say("choice:$value"),
@@ -140,6 +140,21 @@ final class view {
     }
 
     /**
+     * Options in an order of this question, so that their place does not give the good one away.
+     *
+     * The order depends on the question the study answers. It is the same for all students, on every page and in every copy.
+     *
+     * @param string $list Name of the list.
+     * @param string[] $values Values.
+     * @return string[] The same values.
+     */
+    private function mixed(string $list, array $values): array {
+        $rank = fn(string $value): string => md5($this->words->question . ":$list:$value");
+        usort($values, static fn(string $a, string $b): int => strcmp($rank($a), $rank($b)));
+        return $values;
+    }
+
+    /**
      * Ways of comparing.
      *
      * @param int $groups Number of groups.
@@ -160,6 +175,7 @@ final class view {
         $lists = ['evidence' => grader::EVIDENCE, 'cause' => grader::CAUSE, 'reach' => grader::REACH, 'weak' => grader::WEAK];
         $statements = [];
         foreach ($lists as $name => $values) {
+            $values = $this->mixed($name, $values);
             $values = $name === 'weak' ? [...$values, 'none'] : $values;
             $statements[] = [
                 'name' => $name,

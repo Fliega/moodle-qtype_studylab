@@ -63,9 +63,9 @@ Methods: Welch and paired t test, difference of proportions with Newcombe interv
 
 ## Quality
 
-| What | How much, version 1.0.1 |
+| What | How much, version 1.0.2 |
 | --- | --- |
-| Unit tests | 92 tests with 542 checks on Moodle 5.3 (PostgreSQL and MariaDB) and Moodle 4.5 (PostgreSQL) |
+| Unit tests | 94 tests with 597 checks on Moodle 5.3 (PostgreSQL and MariaDB) and Moodle 4.5 (PostgreSQL) |
 | Browser tests | 7 scenarios with 200 steps in Chrome on Moodle 5.3, with accessibility checks |
 | Statistics | 2,289 results of all templates and kinds of comparison compared with a separate calculation: difference, interval and p value agree |
 | Trial with realistic data | 300 students, all 20 templates, two quizzes with 300 attempts each: marks, reports, regrading, backup and two restores, copy, course reset, export and deletion of personal data |
