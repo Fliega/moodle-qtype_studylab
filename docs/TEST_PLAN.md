@@ -66,6 +66,9 @@ Cases marked (automatic) are also covered by a unit or browser test.
 - [ ] TP-11 *Check this study* in the form. A table shows how plans would be marked. (automatic)
 - [ ] TP-12 Attempt and review at 390 pixels width and in dark mode. Text is readable and nothing is cut off.
 - [ ] TP-13 Browser console during TP-01 to TP-11: no errors of the plugin.
+- [ ] TP-14 Preview the templates "Blood pressure tablet" and "Practice tests" up to the conclusion, each as two students.
+  Both students see the same order of options, the two questions differ, and "None of these" is the last weakness.
+  (automatic: order and completeness)
 
 ## Planning and running, as a student
 
