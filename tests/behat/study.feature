@@ -126,3 +126,39 @@ Feature: Plan a study, run it and draw a conclusion
     And I should see "You recorded nothing you could keep equal."
     And I click on "Plan another study" "button"
     And I should see "Choice 1 of"
+
+  Scenario: A page beside the one where another study was run says that it is outdated
+    Given the following "questions" exist:
+      | questioncategory | qtype    | name  | template |
+      | Tests            | studylab | Study | smoking  |
+    And quiz "Quiz" contains the following questions:
+      | question | page |
+      | Study    | 1    |
+    And I am on the "Quiz" "mod_quiz > View" page logged in as "student"
+    And I press "Attempt quiz"
+    And I press "Start planning"
+    And I click on "You do not decide it" "button"
+    And I click on "Next" "button" in the ".qtstl-nav" "css_element"
+    And I click on ".qtstl-card" "css_element"
+    And I click on "Next" "button" in the ".qtstl-nav" "css_element"
+    And I click on "Next" "button" in the ".qtstl-nav" "css_element"
+    And I click on "My plan is ready" "button"
+    And I click on "Run my study" "button"
+    And I click on ".qtstl-card" "css_element"
+    And I click on "Draw my conclusion" "button"
+    # The first choice asks the server whether this is still the latest study.
+    And I click on ".qtstl-card" "css_element"
+    And I should not see "Another study was run for this question"
+    When I open the study design question in a window beside this one
+    And I click on "Plan another study" "button"
+    And I click on "You do not decide it" "button"
+    And I click on "Next" "button" in the ".qtstl-nav" "css_element"
+    And I click on ".qtstl-card" "css_element"
+    And I click on "Next" "button" in the ".qtstl-nav" "css_element"
+    And I click on "Next" "button" in the ".qtstl-nav" "css_element"
+    And I click on "My plan is ready" "button"
+    And I click on "Run my study" "button"
+    And I should see "Here is what happened"
+    And I go back to the first window with the study design question
+    And I click on ".qtstl-card + .qtstl-card" "css_element"
+    Then I should see "Another study was run for this question"

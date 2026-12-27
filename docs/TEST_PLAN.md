@@ -107,6 +107,8 @@ Cases marked (automatic) are also covered by a unit or browser test.
 - [ ] TP-38 Open the attempt in two tabs with a study that is already compared. Run another study in the second tab, then go on
   with the conclusion in the first. "Another study was run for this question" appears above the steps, and a comparison is
   refused with the same text. Load the page again: it shows the second study, and a conclusion is stored. (partly automatic)
+- [ ] TP-47 As TP-38, but with two windows side by side, both visible all the time. Answer one question of the conclusion in the
+  first window, run another study in the second, then answer the next question in the first. The same text appears. (automatic)
 - [ ] TP-39 Finish a conclusion, press *Next page*, then *Back* of the browser. Run another study and finish the conclusion.
   It is stored.
 

@@ -68,11 +68,13 @@ class Workspace {
         root.append(this.live);
         this.outdated = el('div', {'class': 'qtstl-outdated', role: 'alert'});
         this.place.before(this.outdated);
-        // While the student was away, a study may have been run in another tab.
-        this.checked = false;
-        document.addEventListener('visibilitychange', () => {
+        // While the student was away, a study may have been run in another tab, or in a window beside this one that stays visible.
+        const away = () => {
             this.checked = false;
-        });
+        };
+        away();
+        document.addEventListener('visibilitychange', away);
+        window.addEventListener('focus', away);
         this.part = 0;
         this.step = 'question';
         if (this.study) {
