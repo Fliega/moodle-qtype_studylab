@@ -277,7 +277,9 @@ final class attempt_test extends \advanced_testcase {
         $this->render($attempt);
         $this->view('run_study', $attempt, ['answer' => \qtype_studylab_test_helper::PLAN]);
         $right = $this->conclusion($attempt, ['kind' => 'adjusted', 'adjust' => ['severity']]);
-        $wrong = ['evidence' => 'nodifference'] + $right;
+        // The data differ in every attempt, so "no difference" can be the right statement.
+        $isdifferent = in_array($right['evidence'], ['matters', 'unclear'], true);
+        $wrong = ['evidence' => $isdifferent ? 'nodifference' : 'matters'] + $right;
         $steps = [['answer' => json_encode($wrong), '-submit' => 1]];
         if ($tryagain) {
             $steps[] = ['-tryagain' => 1];
