@@ -58,7 +58,8 @@ final class analysis {
         }
         $adjust = [];
         if ($kind === 'adjusted') {
-            $adjust = array_values(array_intersect($plan['measured'], is_array($raw['adjust'] ?? null) ? $raw['adjust'] : []));
+            $named = array_filter(is_array($raw['adjust'] ?? null) ? $raw['adjust'] : [], 'is_string');
+            $adjust = array_values(array_intersect($plan['measured'], $named));
             if (!$adjust) {
                 return null;
             }

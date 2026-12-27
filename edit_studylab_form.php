@@ -68,7 +68,8 @@ class qtype_studylab_edit_form extends question_edit_form {
 
         $mform->addElement('header', 'weightsheader', get_string('weightsheader', 'qtype_studylab'));
         $mform->addElement('static', 'weightsinfo', '', get_string('weightsinfo', 'qtype_studylab'));
-        foreach (grader::WEIGHTS as $name => $weight) {
+        // The default for one field of an array wins over the values of the question, so it has to be the stored one.
+        foreach (grader::weights($this->question->options->weights ?? null) as $name => $weight) {
             $element = "weights[$name]";
             $mform->addElement('text', $element, get_string('part:' . $name, 'qtype_studylab'), ['size' => 4]);
             $mform->setType($element, PARAM_INT);

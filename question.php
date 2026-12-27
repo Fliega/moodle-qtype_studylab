@@ -316,8 +316,9 @@ class qtype_studylab_question extends question_graded_automatically {
         if ($this->planfirst && isset($answer['plan']['structure'])) {
             $answer['announced'] = analysis::clean($answer['plan'], $part('announced'));
         }
-        // A conclusion needs a study.
-        $answer['analysis'] = $study ? analysis::clean($study->plan, $part('analysis')) : null;
+        // A conclusion needs a study, and one about an earlier study says nothing about the data of the latest.
+        $isabout = $study && (int)($raw['study'] ?? count($this->studies)) === count($this->studies);
+        $answer['analysis'] = $isabout ? analysis::clean($study->plan, $part('analysis')) : null;
         if ($answer['analysis'] !== null) {
             $answer['reading'] = in_array($raw['reading'] ?? null, ['a', 'b', 'c', 'd'], true) ? $raw['reading'] : null;
             foreach (self::CONCLUSION as $name => $values) {
@@ -382,8 +383,10 @@ class qtype_studylab_question extends question_graded_automatically {
             $answer['reading'] = view::reading_order($study->seed)[strpos('abcd', $answer['reading'])];
         }
         $marks = $this->grader()->grade($plan, $answer, $study?->analyse($answer['analysis'] ?? null));
-        if ($study && $this->planfirst && isset($answer['analysis']) && $answer['analysis'] !== $this->get_announced()) {
-            // Another comparison than the announced one is allowed, but it counts half.
+        $announced = $this->get_announced();
+        if ($announced !== null && $this->planfirst && isset($answer['analysis']) && $answer['analysis'] !== $announced) {
+            // Another comparison than the announced one is allowed, but it counts half. Nothing was announced in attempts
+            // that began before the teacher switched this on.
             $marks['analysis'] /= 2;
         }
         return $marks;

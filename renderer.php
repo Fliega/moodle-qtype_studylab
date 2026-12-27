@@ -34,7 +34,7 @@ class qtype_studylab_renderer extends qtype_renderer {
         'looktitle', 'mattersaxis', 'newstudy', 'next', 'nothingrecorded', 'pickvariable', 'planready', 'runbutton', 'runintro',
         'runtitle', 'saved', 'start', 'startintro', 'step:conclude', 'step:look', 'step:plan', 'step:question', 'step:run', 'steps',
         'technicalterm', 'terms', 'toomuch', 'variablesnone', 'whatmeans', 'yourresult', 'yourstudy', 'announce', 'announcehelp',
-        'questionnumber', 'severalpossible', 'impossible',
+        'questionnumber', 'severalpossible', 'impossible', 'errorserver', 'errorsession',
     ];
 
     #[\Override]
@@ -83,6 +83,7 @@ class qtype_studylab_renderer extends qtype_renderer {
             'slot' => $qa->get_slot(),
             'planfirst' => (bool)$question->planfirst,
             'runsleft' => $question->runs - $question->count_studies(),
+            'studies' => $question->count_studies(),
             // An empty list and an empty object look the same in PHP, but not in the browser.
             'answer' => (object)$answer,
             'study' => $study ? $view->study($study, (bool)$question->allowdownload) : null,

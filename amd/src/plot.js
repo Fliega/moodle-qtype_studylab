@@ -102,7 +102,7 @@ export const interval = (analysis, relevant, label) => {
     return svg('svg', {viewBox: `0 0 ${WIDTH} 92`, 'class': 'qtstl-interval', 'aria-hidden': 'true', focusable: 'false'},
         svg('rect', {x: x(-reach), y: 20, width: x(-relevant) - x(-reach), height: 46, 'class': 'qtstl-matters'}),
         svg('rect', {x: x(relevant), y: 20, width: x(reach) - x(relevant), height: 46, 'class': 'qtstl-matters'}),
-        text(-middle, label, 14), text(middle, label, 14), text(0, '0', 86),
+        svg('g', {'class': 'qtstl-label-matters'}, text(-middle, label, 14), text(middle, label, 14)), text(0, '0', 86),
         svg('path', {d: `M${EDGE} 66H${WIDTH - EDGE}M${x(0)} 20V70`, 'class': 'qtstl-axis'}),
         svg('path', {d: `M${x(analysis.low)} 43H${x(analysis.high)}M${x(analysis.low)} 34V52M${x(analysis.high)} 34V52`,
             'class': 'qtstl-range'}),

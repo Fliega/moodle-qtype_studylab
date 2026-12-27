@@ -285,6 +285,10 @@
     font-size: 14px;
 }
 
+.que.studylab .qtstl-key {
+    display: none;
+}
+
 .que.studylab .qtstl-matters {
     fill: var(--qtstl-accent);
     fill-opacity: 0.18;
@@ -359,6 +363,49 @@
     border-radius: 0.5rem;
 }
 
+/* Drawings shrink to a half of their size here, on phones to a third, so labels need larger letters and more room. */
+@media (max-width: 991px) {
+    .que.studylab .qtstl-interval,
+    .que.studylab .qtstl-curve {
+        margin: 0.5rem 0 1rem;
+        overflow: visible;
+    }
+
+    .que.studylab .qtstl-interval text,
+    .que.studylab .qtstl-curve text {
+        font-size: 22px;
+    }
+
+    .que.studylab .qtstl-curve .qtstl-label-own {
+        transform: translateY(6px);
+    }
+
+    .que.studylab .qtstl-curve .qtstl-label-zero {
+        transform: translateY(17px);
+    }
+
+    .que.studylab .qtstl-label-matters {
+        display: none;
+    }
+
+    .que.studylab .qtstl-key {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+        margin: 0 0 0.5rem;
+        font-size: 0.875rem;
+    }
+
+    .que.studylab .qtstl-key::before {
+        flex: none;
+        width: 1rem;
+        height: 1rem;
+        background: var(--qtstl-accent);
+        content: "";
+        opacity: 0.18;
+    }
+}
+
 @media (max-width: 575px) {
     .que.studylab .qtstl-box {
         padding: 1rem;
@@ -371,6 +418,27 @@
     .que.studylab .qtstl-steps [aria-current] {
         flex: 2;
         font-size: 0.875rem;
+    }
+
+    .que.studylab .qtstl-curve text {
+        font-size: 30px;
+    }
+
+    .que.studylab .qtstl-curve .qtstl-label-own {
+        transform: translateY(12px);
+    }
+
+    .que.studylab .qtstl-curve .qtstl-label-zero {
+        transform: translateY(27px);
+    }
+
+    .que.studylab .qtstl-dots circle {
+        stroke: var(--qtstl-accent);
+        stroke-width: 3;
+    }
+
+    .que.studylab .qtstl-group1 .qtstl-dots circle {
+        stroke-width: 2.5;
     }
 
     .que.studylab .qtstl-card {

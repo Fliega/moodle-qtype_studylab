@@ -103,16 +103,25 @@ final class study_desk {
      * @param int $usageid Id of the question usage.
      * @param int $slot Slot of the question.
      * @param array $raw Answer from the browser with plan and announced.
+     * @param int|null $known Number of studies the browser knows.
      * @return array What the student sees.
      * @throws \moodle_exception If the study cannot be run.
      */
-    public static function run(int $usageid, int $slot, array $raw): array {
-        return self::locked($usageid, $slot, static function (\question_usage_by_activity $quba) use ($slot, $raw): array {
+    public static function run(int $usageid, int $slot, array $raw, ?int $known = null): array {
+        return self::locked($usageid, $slot, static function (\question_usage_by_activity $quba) use ($slot, $raw, $known): array {
             $qa = $quba->get_question_attempt($slot);
             /** @var \qtype_studylab_question $question */
             $question = $qa->get_question();
             $definition = $question->get_definition();
-            $number = count(self::runs($qa->get_step(0))) + 1;
+            $runs = self::runs($qa->get_step(0));
+            $number = count($runs) + 1;
+            $view = new view($definition);
+            $isknown = $known === null || $known >= count($runs);
+            if (!$isknown && $question->clean_answer(json_encode($raw))['plan'] == $runs[$number - 1]['plan']) {
+                // The study was run, but the answer did not reach the browser. It must not cost the student a second one.
+                return $view->study($question->current_study(), (bool)$question->allowdownload)
+                    + ['runsleft' => $question->runs - $number + 1];
+            }
             if ($number > $question->runs) {
                 throw new \moodle_exception('error:norunsleft', 'qtype_studylab');
             }
@@ -129,7 +138,7 @@ final class study_desk {
             $quba->set_question_attempt_metadata($slot, self::PREFIX . 'run' . $number, json_encode($run));
             \question_engine::save_questions_usage_by_activity($quba);
             study_run::from_attempt($qa, $quba->get_owning_context(), $number)->trigger();
-            return (new view($definition))->study($question->study($plan, $number), (bool)$question->allowdownload)
+            return $view->study($question->study($plan, $number), (bool)$question->allowdownload)
                 + ['runsleft' => $question->runs - $number];
         });
     }

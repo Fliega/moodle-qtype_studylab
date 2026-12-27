@@ -22,12 +22,12 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-import {call} from 'core/ajax';
 import {getStrings} from 'core/str';
-import {exception, saveCancelPromise} from 'core/notification';
+import {alert as showAlert, exception, saveCancelPromise} from 'core/notification';
 import Pending from 'core/pending';
 import Templates from 'core/templates';
 import {el} from 'qtype_studylab/dom';
+import {request, cause} from 'qtype_studylab/request';
 
 const STORY = ['question', 'background', 'treatment', 'treated', 'other', 'nothing', 'placebo', 'units', 'population', 'easy',
     'drawn'];
@@ -40,7 +40,7 @@ const NUMBERS = {
 };
 
 const OWN = ['editor:story', 'editor:numbers', 'editor:influences', 'editor:influencesinfo', 'editor:checking', 'editor:broken',
-    'editor:replace', 'editor:usetemplate',
+    'editor:replace', 'editor:usetemplate', 'editor:failed', 'ui:errorserver', 'ui:errorsession',
     'field:outcomename', 'field:outcomeunit', 'field:name', 'field:onoutcome', 'field:onchoice',
     'field:measurable', 'field:costs', 'template'];
 
@@ -66,6 +66,7 @@ class Editor {
         this.template = this.form.elements.template;
         this.changed = this.template.value === '';
         this.current = this.template.value;
+        this.untouched = this.own();
         this.source.addEventListener('change', () => {
             this.changed = true;
             this.build();
@@ -89,8 +90,34 @@ class Editor {
      * @return {Promise<Object>}
      */
     ask(method, args) {
-        const [request] = call([{methodname: `qtype_studylab_${method}`, args: {contextid: this.contextid, ...args}}]);
-        return Promise.resolve(request);
+        return request(`qtype_studylab_${method}`, {contextid: this.contextid, ...args});
+    }
+
+    /**
+     * Tell why the server gave no result.
+     *
+     * @param {Error|Object} error What was thrown.
+     */
+    fail(error) {
+        const reason = cause(error);
+        if (reason) {
+            showAlert(this.texts['editor:failed'], this.texts[`ui:error${reason}`]);
+        } else {
+            exception(error);
+        }
+    }
+
+    /**
+     * Name and question text as they are now.
+     *
+     * @return {String}
+     */
+    own() {
+        const field = this.form.elements['questiontext[text]'];
+        window.tinyMCE?.get(field.id)?.save();
+        // Visual editors write the same text with other tags and entities.
+        const words = new DOMParser().parseFromString(field.value, 'text/html').body.textContent;
+        return [this.form.elements.name.value, words].map((text) => text.replace(/\s+/g, ' ').trim()).join('\n');
     }
 
     /**
@@ -101,7 +128,7 @@ class Editor {
         if (!name) {
             return;
         }
-        if (this.changed) {
+        if (this.changed || this.own() !== this.untouched) {
             try {
                 await saveCancelPromise(this.texts.template, this.texts['editor:replace'],
                     this.texts['editor:usetemplate']);
@@ -118,10 +145,12 @@ class Editor {
             this.setQuestionText(template.questiontext);
             this.current = name;
             this.changed = false;
+            this.untouched = this.own();
             this.report.replaceChildren();
             this.build();
         } catch (error) {
-            exception(error);
+            this.template.value = this.current;
+            this.fail(error);
         }
         pending.resolve();
     }
@@ -153,7 +182,7 @@ class Editor {
             Templates.replaceNodeContents(this.report, html, '');
         } catch (error) {
             this.report.replaceChildren();
-            exception(error);
+            this.fail(error);
         }
         pending.resolve();
     }
