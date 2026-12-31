@@ -10,47 +10,21 @@ Research methods and statistics question type for Moodle quizzes: students plan 
 
 ## Description
 
-Most students can define a control group by the second week. Many of them will still believe a study in which the treated people had simply volunteered.
+`Question type` `question/type/studylab`
 
-I do not think another definition helps. A study of their own that goes wrong does, and in this question type for the Moodle quiz it takes minutes. Students read a short story, plan a study, run it and say what it shows. The data are invented by a hidden model that follows their plan. If the plan is poor, the data mislead them.
+Students plan a small study, run it and say what it shows. If the plan is poor, the data mislead them, as in real life. Design a study is a Moodle question type for research methods and statistics. It needs no other plugin.
 
-**Does the new tablet lower blood pressure?**
+**Highlights**
 
-This is one of the templates. The hidden truth is that the tablet lowers it by 5 mmHg.
+- **Plain questions first**: who gets it, who knows, how many people? The technical terms are one click away
+- **A budget**: every choice costs something, so students have to decide
+- **Data made for their plan**: simulated anew for each student
+- **Conclusion counts**: a weak plan with an honest conclusion can still earn more than half
+- **20 ready studies**: from medicine to sport and engineering
+- **The truth behind it**: the review shows the real effect and the study repeated many times
+- **Your own study**: change the story, the effect and the prices, and check that it can be solved
 
-A student has a budget of 400. Drawing names from the town register costs 40, letting chance decide who gets the tablet costs 40, a tablet without an active ingredient 30, and keeping it secret from everybody 20. That is 130. A person costs 1, so there is money for 135 people in each group.
-
-Another student saves the 130 and lets people decide for themselves. In one such run the tablet seemed to lower blood pressure by 14.8, three times as much as it does. The people with high values had avoided it. With the better plan, a run gave 5.8.
-
-**So the second student fails?**
-
-Not necessarily. A fair comparison is worth 30 of 100 points and enough participants 15. The other 55 are for what comes after: a comparison that suits the plan, reading the interval, and a conclusion that does not go too far. A student with a weak plan who says what is wrong with it can still get more than half. Somebody who claims proof loses points.
-
-"There is no clear difference" can be the right answer, and saying so earns the marks for that part. You can change the weights.
-
-**Words first, terms later**
-
-The questions are written in everyday language: who gets the tablet, who knows about it, how do you find people? "Randomised" and "blinding" are one click away. So you can use it in school as well as in a methods course at university. Behind it are t tests, a comparison of proportions and a regression, with 95 percent intervals.
-
-**Twenty studies are ready**
-
-They come from ten subjects, among them sport, education and engineering. Choose one and save. If you want your own, change the story, the effect, the prices or the hidden influences, and press Check this study. It tries the plans and tells you when a question cannot be solved well.
-
-One more tip. If the quiz allows several attempts, hide the right answer until it closes. The review can show the truth behind the data, and with that the second attempt is easy.
-
-**What was left out**
-
-There is one treatment, one outcome and at most two groups. Nobody drops out, and there are no school classes or other clusters. The templates teach methods. Please do not quote them as facts about medicines or food.
-
-The question needs JavaScript and does not work in the Moodle app. I have tried all templates with 300 test students. Real phones, Safari and screen readers were not part of it.
-
-**Adding it to Moodle**
-
-Install the plugin, and that is all. There is no settings page, no second plugin and no statistics program on the server. Teachers find Design a study when they add a question to a question bank.
-
-**What Moodle keeps**
-
-Plans and conclusions are stored as answers in the quiz attempt and disappear with it. There are no data about real patients or pupils anywhere, because all of it is made up. The plugin remembers the settings of an author's last question and contacts nobody.
+*Limits: One treatment, one outcome and at most two groups. The templates teach methods and are no facts about medicines. Not available in the Moodle app. Not yet tried in Safari.*
 
 ## Pictures
 
