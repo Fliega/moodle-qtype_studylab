@@ -17,7 +17,7 @@
  * The place where a student plans a study, runs it, looks at the results and draws a conclusion, one decision at a time.
  *
  * @module     qtype_studylab/workspace
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -78,7 +78,8 @@ class Workspace {
         this.part = 0;
         this.step = 'question';
         if (this.study) {
-            this.step = this.answer.reading ? 'conclude' : 'look';
+            // Without a result there is nothing to conclude from: the student was about to choose another comparison.
+            this.step = this.analysis && this.answer.reading ? 'conclude' : 'look';
         } else if (this.answer.plan.structure && this.answer.plan.participants) {
             this.step = 'plan';
             this.part = Math.max(0, this.parts().findIndex((part) => !this.isDone(part)));
@@ -709,7 +710,8 @@ class Workspace {
             this.kind = kind;
             this.adjust = adjust;
             this.analysis = null;
-            delete this.answer.analysis;
+            // Stored as it is, so that the choice and the conclusion so far are still there on the next page.
+            this.answer.analysis = {kind, adjust};
             this.save();
             this.refresh(key);
             return;

@@ -22,7 +22,7 @@ use qtype_studylab\local\view;
  * Shows study design questions, what students did, and the truth.
  *
  * @package    qtype_studylab
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -85,7 +85,8 @@ class qtype_studylab_renderer extends qtype_renderer {
             'runsleft' => $question->runs - $question->count_studies(),
             'studies' => $question->count_studies(),
             // An empty list and an empty object look the same in PHP, but not in the browser.
-            'answer' => (object)$answer,
+            // It includes choices that are not finished; the comparison below needs a finished one.
+            'answer' => (object)$question->get_entered($response),
             'study' => $study ? $view->study($study, (bool)$question->allowdownload) : null,
             'analysis' => isset($answer['analysis']) ? $view->analysis($study, $answer['analysis'], $looks) : null,
             'relevantvalue' => $question->get_definition()['outcome']['relevant'],

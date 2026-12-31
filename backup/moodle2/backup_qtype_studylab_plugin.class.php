@@ -23,7 +23,7 @@ require_once($CFG->dirroot . '/backup/moodle2/backup_qtype_extrafields_plugin.cl
  * Adds the settings of study design questions to backups. The base class reads the columns from the question type.
  *
  * @package    qtype_studylab
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

@@ -34,7 +34,7 @@ require_once($CFG->dirroot . '/question/type/questionbase.php');
  * step of an attempt stores the seed and the studies the student ran; data are made again from them when needed.
  *
  * @package    qtype_studylab
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -132,7 +132,8 @@ class qtype_studylab_question extends question_graded_automatically {
 
     #[\Override]
     public function is_same_response(array $prevresponse, array $newresponse) {
-        return $this->get_answer($prevresponse) === $this->get_answer($newresponse);
+        // If this is true, Moodle stores nothing. Half a choice has to count as a difference, else it is gone on the next page.
+        return $this->get_entered($prevresponse) === $this->get_entered($newresponse);
     }
 
     #[\Override]
@@ -291,7 +292,17 @@ class qtype_studylab_question extends question_graded_automatically {
     }
 
     /**
-     * The clean answer in a response.
+     * Everything a student has entered, also what cannot be marked yet. For storing and for showing the page again.
+     *
+     * @param array $response Response.
+     * @return array As get_answer(), but a comparison may lack the variables to keep equal.
+     */
+    public function get_entered(array $response): array {
+        return $this->clean_entered($response['answer'] ?? null);
+    }
+
+    /**
+     * The part of a response that can be run and marked.
      *
      * @param array $response Response.
      * @return array With plan, and whatever else the student has chosen.
@@ -301,12 +312,30 @@ class qtype_studylab_question extends question_graded_automatically {
     }
 
     /**
-     * Clean an answer.
+     * Clean an answer and leave out comparisons that lack something.
      *
      * @param string|null $json JSON from the browser.
      * @return array
      */
     public function clean_answer(?string $json): array {
+        $answer = $this->clean_entered($json);
+        if (isset($answer['announced']) && !analysis::is_ready($answer['announced'])) {
+            unset($answer['announced']);
+        }
+        if (isset($answer['analysis']) && !analysis::is_ready($answer['analysis'])) {
+            // A conclusion is about the result of a comparison, and there is none.
+            $answer = array_diff_key($answer, ['analysis' => 1, 'reading' => 1, 'weak' => 1], self::CONCLUSION);
+        }
+        return $answer;
+    }
+
+    /**
+     * Clean what a student has entered.
+     *
+     * @param string|null $json JSON from the browser.
+     * @return array
+     */
+    private function clean_entered(?string $json): array {
         $raw = strlen((string)$json) > self::MAX_ANSWER ? [] : json_decode((string)$json, true, 5);
         $raw = is_array($raw) ? $raw : [];
         $part = static fn(string $name): array => is_array($raw[$name] ?? null) ? $raw[$name] : [];
@@ -314,11 +343,11 @@ class qtype_studylab_question extends question_graded_automatically {
         $answer = ['plan' => plan::clean($definition, $part('plan'))];
         $study = $this->current_study();
         if ($this->planfirst && isset($answer['plan']['structure'])) {
-            $answer['announced'] = analysis::clean($answer['plan'], $part('announced'));
+            $answer['announced'] = analysis::choice($answer['plan'], $part('announced'));
         }
         // A conclusion needs a study, and one about an earlier study says nothing about the data of the latest.
         $isabout = $study && (int)($raw['study'] ?? count($this->studies)) === count($this->studies);
-        $answer['analysis'] = $isabout ? analysis::clean($study->plan, $part('analysis')) : null;
+        $answer['analysis'] = $isabout ? analysis::choice($study->plan, $part('analysis')) : null;
         if ($answer['analysis'] !== null) {
             $answer['reading'] = in_array($raw['reading'] ?? null, ['a', 'b', 'c', 'd'], true) ? $raw['reading'] : null;
             foreach (self::CONCLUSION as $name => $values) {

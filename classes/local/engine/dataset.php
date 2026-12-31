@@ -24,7 +24,7 @@ namespace qtype_studylab\local\engine;
  * The expected values are what the outcome would be without chance. Students never see them.
  *
  * @package    qtype_studylab
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

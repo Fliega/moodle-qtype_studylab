@@ -162,3 +162,54 @@ Feature: Plan a study, run it and draw a conclusion
     And I go back to the first window with the study design question
     And I click on ".qtstl-card + .qtstl-card" "css_element"
     Then I should see "Another study was run for this question"
+
+  Scenario: A comparison that is chosen only half is still there after leaving the page
+    Given the following "questions" exist:
+      | questioncategory | qtype    | name  | template  |
+      | Tests            | studylab | Study | announced |
+    And quiz "Quiz" contains the following questions:
+      | question | page |
+      | Study    | 1    |
+    And I am on the "Quiz" "mod_quiz > View" page logged in as "student"
+    And I press "Attempt quiz"
+    And I press "Start planning"
+    And I click on "Chance decides" "button"
+    And I click on "Next" "button" in the ".qtstl-nav" "css_element"
+    And I click on "Something that seems the same" "button"
+    And I click on "Next" "button" in the ".qtstl-nav" "css_element"
+    And I click on "Nobody knows until the end" "button"
+    And I click on "Next" "button" in the ".qtstl-nav" "css_element"
+    And I click on "Draw names from the town register" "button"
+    And I click on "Next" "button" in the ".qtstl-nav" "css_element"
+    And I click on "Blood pressure a year ago" "button"
+    And I click on "Next" "button" in the ".qtstl-nav" "css_element"
+    And I click on ".qtstl-slider" "css_element"
+    And I press the home key
+    And I click on "Next" "button" in the ".qtstl-nav" "css_element"
+    And I should see "How will you compare later?"
+    When I click on "Compare, keeping something equal" "button"
+    And I press "Finish attempt ..."
+    And I press "Return to attempt"
+    Then I should see "How will you compare later?"
+    And I should see "What should be kept equal?"
+    And I click on "Blood pressure a year ago" "button" in the ".qtstl-equals" "css_element"
+    And I click on "My plan is ready" "button"
+    And I click on "Run my study" "button"
+    # The same after the study was run, first without and then with a conclusion.
+    And I click on "Compare, keeping something equal" "button"
+    And I press "Finish attempt ..."
+    And I press "Return to attempt"
+    And I should see "What should be kept equal?"
+    And I click on "Compare the two groups" "button"
+    And I should see "Difference:"
+    And I click on "Draw my conclusion" "button"
+    And I click on "The best estimate is" "button"
+    And I click on "Back" "button" in the ".qtstl-nav" "css_element"
+    And I click on "Compare, keeping something equal" "button"
+    And I press "Finish attempt ..."
+    And I press "Return to attempt"
+    And I should see "What should be kept equal?"
+    And I click on "Blood pressure a year ago" "button" in the ".qtstl-equals" "css_element"
+    And I should see "Difference:"
+    And I click on "Draw my conclusion" "button"
+    And "button[aria-pressed='true']" "css_element" should exist in the ".qtstl-box" "css_element"

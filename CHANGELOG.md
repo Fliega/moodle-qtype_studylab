@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3
+
+* A student who chose "Compare, keeping something equal" and left the page before saying what to keep equal found the choice gone. This happened when announcing the comparison and after running the study. The choice is now kept. As before, a study cannot be run and nothing is marked until something is chosen.
+* When this happened after a conclusion had been drawn, the conclusion was gone as well. It is now kept and counts again as soon as the comparison is finished.
+
 ## 1.0.2
 
 * The options of each choice and of the conclusion are in a different order from question to question. Before, the better design was often the first option in every question. The order is the same for all students of a question. Answers, marks and running attempts are not affected; in a running attempt, the options may stand in another place after the update.

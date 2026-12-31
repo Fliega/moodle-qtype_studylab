@@ -79,6 +79,12 @@ Cases marked (automatic) are also covered by a unit or browser test.
   what was to be recorded.
 - [ ] TP-23 Question 2, before the run: the comparison has to be announced. After the run, take another one. The review says
   that it counts half. (automatic)
+- [ ] TP-48 Question 2, last choice of the plan: choose *Compare, keeping something equal* and nothing below it, press *Next page*,
+  then come back. The card is still pressed and "What should be kept equal?" is shown. *My plan is ready* asks for a choice.
+  (automatic)
+- [ ] TP-49 Question 1: run the study, compare the two groups and finish the conclusion. Go back to the comparison, choose
+  *Compare, keeping something equal*, leave the page and come back. The card is pressed, and no result is shown. Choose "Blood
+  pressure a year ago" and go on: the conclusion is still filled in. (automatic)
 - [ ] TP-24 Question 3: run a poor plan, finish the conclusion, then *Plan another study*. The first conclusion is gone, only the
   second study counts, and after the third study the button is no longer there. (automatic in part)
 - [ ] TP-25 After the second run, reload the page at once. The data are those of the second study, and no conclusion is filled

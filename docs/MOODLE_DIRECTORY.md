@@ -66,6 +66,6 @@ research methods, statistics, study design, experiment, question type, confidenc
 
 ## Links
 
-- Source code: https://github.com/Fliega/moodle-qtype_studylab
+- Source code: https://fliega.github.io/#plugin=moodle-qtype_studylab
 - Documentation: https://github.com/Fliega/moodle-qtype_studylab#readme
 - Issue tracker: https://github.com/Fliega/moodle-qtype_studylab/issues

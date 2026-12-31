@@ -44,7 +44,7 @@ require_once($CFG->dirroot . '/question/type/studylab/tests/helper.php');
  * Tests of whole attempts in a quiz.
  *
  * @package    qtype_studylab
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \qtype_studylab_question
@@ -577,5 +577,83 @@ final class attempt_test extends \advanced_testcase {
         $model->definition = json_encode($definition);
         $this->assertNotNull($question->validate_can_regrade_with_other_version($model));
         $this->assertSame($question->definition, $other->definition);
+    }
+
+    /**
+     * Save an answer as a page change does, and tell what the page shows afterwards.
+     *
+     * @param quiz_attempt $attempt Attempt.
+     * @param array $answer Answer from the browser.
+     * @return array With the data for the browser and the number of steps of the attempt.
+     */
+    private function save_and_reload(quiz_attempt $attempt, array $answer): array {
+        $attempt = quiz_attempt::create((int)$attempt->get_attemptid());
+        $attempt->process_submitted_actions(time(), false, [1 => ['answer' => json_encode($answer)]]);
+        $this->assertSame(1, preg_match('/data-qtstl-config="([^"]*)"/', $this->render($attempt), $found));
+        $config = json_decode(html_entity_decode($found[1], ENT_QUOTES), true);
+        $quba = \question_engine::load_questions_usage_by_activity($attempt->get_uniqueid());
+        return [$config, $quba->get_question_attempt(1)->get_num_steps()];
+    }
+
+    /**
+     * An adjusted comparison without a variable is announced only half. It is kept, but no study can be run with it.
+     */
+    public function test_a_half_announced_comparison_is_kept(): void {
+        $attempt = $this->start('announced');
+        $plan = \qtype_studylab_test_helper::PLAN;
+        [, $steps] = $this->save_and_reload($attempt, $plan);
+        $half = $plan + ['announced' => ['kind' => 'adjusted', 'adjust' => []]];
+        [$config, $after] = $this->save_and_reload($attempt, $half);
+        $this->assertSame($steps + 1, $after);
+        $this->assertSame($half['announced'], $config['answer']['announced']);
+        // The same answer again is no news.
+        $this->assertSame($after, $this->save_and_reload($attempt, $half)[1]);
+        $this->assertSame('error:planincomplete', $this->error('run_study', $attempt, ['answer' => $half]));
+
+        // Nothing can be kept equal when nothing is recorded.
+        $half['plan']['measured'] = [];
+        $this->assertArrayNotHasKey('announced', $this->save_and_reload($attempt, $half)[0]['answer']);
+    }
+
+    /**
+     * After the run, a student may choose the adjusted comparison and leave the page before saying what to keep equal.
+     */
+    public function test_a_half_chosen_comparison_is_kept_with_the_conclusion(): void {
+        $attempt = $this->start();
+        $this->render($attempt);
+        $this->view('run_study', $attempt, ['answer' => \qtype_studylab_test_helper::PLAN]);
+        $half = ['kind' => 'adjusted', 'adjust' => []];
+        [$config] = $this->save_and_reload($attempt, \qtype_studylab_test_helper::PLAN + ['analysis' => $half, 'study' => 1]);
+        $this->assertSame($half, $config['answer']['analysis']);
+        $this->assertNull($config['analysis']);
+
+        $whole = $this->conclusion($attempt, ['kind' => 'groups', 'adjust' => []]);
+        $this->assertNotNull($this->save_and_reload($attempt, $whole)[0]['analysis']);
+        $changed = ['analysis' => $half] + $whole;
+        [$config] = $this->save_and_reload($attempt, $changed);
+        $this->assertNull($config['analysis']);
+        foreach (['analysis', 'reading', 'evidence', 'cause', 'reach', 'weak'] as $name) {
+            $this->assertSame($changed[$name], $config['answer'][$name], $name);
+        }
+
+        // Kept, but not finished: it earns no marks for the comparison and what follows from it.
+        $question = \question_engine::load_questions_usage_by_activity($attempt->get_uniqueid())->get_question(1);
+        $response = ['answer' => json_encode($changed)];
+        $this->assertFalse($question->is_complete_response($response));
+        $this->assertSame(['plan' => $whole['plan']], $question->get_answer($response));
+        $marks = $question->grade_parts($response);
+        $this->assertEquals([0, 0, 0], [$marks['analysis'], $marks['reading'], $marks['evidence']]);
+        $this->assertSame('error:noanalysis', $this->error('analyse', $attempt, ['analysis' => $half]));
+        $qa = $this->finish($attempt, $changed);
+        $this->assertLessThan(0.7, $qa->get_fraction());
+        $this->assertStringContainsString('A draw decides', $this->render($attempt, true));
+    }
+
+    /**
+     * Looking at a page and going on without a choice stores nothing.
+     */
+    public function test_a_page_that_was_only_looked_at_stores_nothing(): void {
+        $attempt = $this->start('announced');
+        $this->assertSame(1, $this->save_and_reload($attempt, ['plan' => ['measured' => []]])[1]);
     }
 }

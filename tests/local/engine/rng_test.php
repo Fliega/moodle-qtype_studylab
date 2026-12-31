@@ -24,7 +24,7 @@ namespace qtype_studylab\local\engine;
  * Tests of the random numbers.
  *
  * @package    qtype_studylab
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \qtype_studylab\local\engine\rng

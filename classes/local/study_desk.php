@@ -29,7 +29,7 @@ use qtype_studylab\local\engine\simulator;
  * change them; they survive regrading and are part of backups and of the privacy export of the question engine.
  *
  * @package    qtype_studylab
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
