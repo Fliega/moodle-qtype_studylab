@@ -23,7 +23,7 @@ require_once(__DIR__ . '/../../../../../lib/behat/behat_base.php');
  *
  * @package    qtype_studylab
  * @category   test
- * @author     Fliega (https://github.com/Fliega)
+ * @author     Fliega (http://fliega.com)
  * @copyright  2026 Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

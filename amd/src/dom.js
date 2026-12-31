@@ -17,7 +17,7 @@
  * Small helpers that build elements. Texts are always set as text, never as HTML.
  *
  * @module     qtype_studylab/dom
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

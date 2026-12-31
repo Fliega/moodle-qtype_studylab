@@ -26,7 +26,7 @@ use qtype_studylab\local\stats\tests;
  * A way of comparing: kind and adjusted variables.
  *
  * @package    qtype_studylab
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -45,26 +45,47 @@ final class analysis {
     }
 
     /**
-     * Clean an analysis.
+     * What a student has chosen so far. It may be the adjusted comparison without a variable, which cannot be done yet.
      *
      * @param array $plan Plan of the study.
      * @param array $raw Analysis as it came from the browser.
-     * @return array|null With kind and adjust; null if none was chosen.
+     * @return array|null With kind and adjust; null if none was chosen, or one that this plan does not allow.
      */
-    public static function clean(array $plan, array $raw): ?array {
+    public static function choice(array $plan, array $raw): ?array {
         $kind = $raw['kind'] ?? null;
         if (!in_array($kind, self::kinds($plan), true)) {
             return null;
         }
-        $adjust = [];
-        if ($kind === 'adjusted') {
-            $named = array_filter(is_array($raw['adjust'] ?? null) ? $raw['adjust'] : [], 'is_string');
-            $adjust = array_values(array_intersect($plan['measured'], $named));
-            if (!$adjust) {
-                return null;
-            }
+        if ($kind !== 'adjusted') {
+            return ['kind' => $kind, 'adjust' => []];
         }
-        return ['kind' => $kind, 'adjust' => $adjust];
+        if (!$plan['measured']) {
+            return null;
+        }
+        $named = array_filter(is_array($raw['adjust'] ?? null) ? $raw['adjust'] : [], 'is_string');
+        return ['kind' => $kind, 'adjust' => array_values(array_intersect($plan['measured'], $named))];
+    }
+
+    /**
+     * Whether a choice says enough to do the comparison.
+     *
+     * @param array $choice Choice from choice().
+     * @return bool
+     */
+    public static function is_ready(array $choice): bool {
+        return $choice['kind'] !== 'adjusted' || $choice['adjust'] !== [];
+    }
+
+    /**
+     * Clean an analysis that is to be done or marked.
+     *
+     * @param array $plan Plan of the study.
+     * @param array $raw Analysis as it came from the browser.
+     * @return array|null With kind and adjust; null if none was chosen or something is missing.
+     */
+    public static function clean(array $plan, array $raw): ?array {
+        $choice = self::choice($plan, $raw);
+        return $choice !== null && self::is_ready($choice) ? $choice : null;
     }
 
     /**

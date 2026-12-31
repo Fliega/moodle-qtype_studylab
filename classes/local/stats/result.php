@@ -22,7 +22,7 @@ namespace qtype_studylab\local\stats;
  * Result of an analysis: a difference with its 95% interval.
  *
  * @package    qtype_studylab
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

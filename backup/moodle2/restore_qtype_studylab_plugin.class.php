@@ -27,7 +27,7 @@ require_once($CFG->dirroot . '/question/type/studylab/questiontype.php');
  * Restores the settings of study design questions. Responses contain no ids, so they need no recoding.
  *
  * @package    qtype_studylab
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

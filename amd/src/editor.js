@@ -17,7 +17,7 @@
  * Fields for the details of a study in the editing form. The text field with the definition stays the source of truth.
  *
  * @module     qtype_studylab/editor
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

@@ -28,7 +28,7 @@ use core_privacy\local\request\writer;
  * Answers, plans and comparisons of students belong to the question engine, which exports and deletes them.
  *
  * @package    qtype_studylab
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

@@ -25,7 +25,7 @@ use qtype_studylab\local\stats\result;
  * Marks a study: the plan against the best plan the budget allows, the conclusion against the student's own data.
  *
  * @package    qtype_studylab
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
