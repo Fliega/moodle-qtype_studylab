@@ -1,4 +1,4 @@
-# Listing for the Moodle plugins directory
+# Listing for the Moodle Marketplace
 
 ## Name
 
@@ -6,59 +6,60 @@ Design a study: research methods question type
 
 ## Short summary
 
-Research methods and statistics question type for Moodle 4.5 to 5.3: students design an experiment, choose the sample, run a simulated study and interpret the confidence interval. Plan and conclusion are marked automatically.
+Research methods and statistics question type for Moodle quizzes: students plan an experiment within a budget, run it on simulated data and say what it shows. Plan and conclusion are marked automatically. For Moodle 4.5 to 5.3.
 
 ## Description
 
-### Why a definition is not enough
+Most students can define a control group by the second week. Many of them will still believe a study in which the treated people had simply volunteered.
 
-Students can learn the words control group, blinding and confounder by heart and still trust a comparison of volunteers with everybody else. They notice the mistake when their own study goes wrong. In a real course there is rarely time or money for that.
+I do not think another definition helps. A study of their own that goes wrong does, and in this question type for the Moodle quiz it takes minutes. Students read a short story, plan a study, run it and say what it shows. The data are invented by a hidden model that follows their plan. If the plan is poor, the data mislead them.
 
-In this quiz question, a study takes minutes. Behind it is a model with a real effect and hidden influences that only the teacher knows. The server draws data that fit the plan of the student. If the plan is poor, the data mislead.
+**Does the new tablet lower blood pressure?**
 
-### A question from start to end
+This is one of the templates. The hidden truth is that the tablet lowers it by 5 mmHg.
 
-1. Students read a short story with a research question, such as whether a tablet lowers blood pressure.
-2. They plan one choice at a time: who gets the treatment, what the other group gets, who knows about it, how participants are found, what else is recorded and how many take part. Everything has to fit a budget.
-3. They run the study. You allow one, two or three runs, and the latest one counts.
-4. They look at the data and choose a way to compare the groups.
-5. They say what the study shows, whether it supports a cause, to whom it applies and where it is weak.
+A student has a budget of 400. Drawing names from the town register costs 40, letting chance decide who gets the tablet costs 40, a tablet without an active ingredient 30, and keeping it secret from everybody 20. That is 130. A person costs 1, so there is money for 135 people in each group.
 
-The texts use everyday words. The technical terms and the statistical test are one click away.
+Another student saves the 130 and lets people decide for themselves. In one such run the tablet seemed to lower blood pressure by 14.8, three times as much as it does. The people with high values had avoided it. With the better plan, a run gave 5.8.
 
-### Marks for honest conclusions
+**So the second student fails?**
 
-Marking is automatic and has eight parts, whose weights you can change. With the usual weights, 45 of 100 points are for the plan: a fair comparison and enough participants. The other 55 are for a suitable comparison, reading the interval, and conclusions that fit the data the student has seen.
+Not necessarily. A fair comparison is worth 30 of 100 points and enough participants 15. The other 55 are for what comes after: a comparison that suits the plan, reading the interval, and a conclusion that does not go too far. A student with a weak plan who says what is wrong with it can still get more than half. Somebody who claims proof loses points.
 
-So a result without a clear difference is a good result if the student says so. A student with a weak plan can still collect points by naming its weaknesses, and loses them by claiming too much.
+"There is no clear difference" can be the right answer, and saying so earns the marks for that part. You can change the weights.
 
-### Ready-made studies
+**Words first, terms later**
 
-There are 20 templates from biology, business, economics, education, engineering, environment, medicine, nutrition, psychology and sport. Choose one, save, and the question works. If you want your own, change the story, the size of the effect, the hidden influences, the prices or the budget. The button Check this study tries out the plans and warns you about a question that cannot be solved well.
+The questions are written in everyday language: who gets the tablet, who knows about it, how do you find people? "Randomised" and "blinding" are one click away. So you can use it in school as well as in a methods course at university. Behind it are t tests, a comparison of proportions and a regression, with 95 percent intervals.
 
-### Options for teaching
+**Twenty studies are ready**
 
-- Let students announce their comparison before they see data, as in a registered study
-- Let them download their data as a CSV file and continue in other software
-- Show the truth in the review: the real effect, what else moved the numbers and a plan that works well
+They come from ten subjects, among them sport, education and engineering. Choose one and save. If you want your own, change the story, the effect, the prices or the hidden influences, and press Check this study. It tries the plans and tells you when a question cannot be solved well.
 
-If students may attempt the quiz more than once, hide the right answer until the quiz is closed. Otherwise the second attempt starts with the truth.
+One more tip. If the quiz allows several attempts, hide the right answer until it closes. The review can show the truth behind the data, and with that the second attempt is easy.
 
-### Statistics behind it
+**What was left out**
 
-Depending on the plan, the plugin uses a Welch or paired t test, a comparison of proportions, or a linear regression that adjusts for recorded variables. Each result has a 95% confidence interval.
+There is one treatment, one outcome and at most two groups. Nobody drops out, and there are no school classes or other clusters. The templates teach methods. Please do not quote them as facts about medicines or food.
 
-### Installation, roles and privacy
+The question needs JavaScript and does not work in the Moodle app. I have tried all templates with 300 test students. Real phones, Safari and screen readers were not part of it.
 
-Upload the plugin under Site administration > Plugins > Install plugins. There are no site settings and no dependencies. Then create a question of the type Design a study in a question bank.
+**Adding it to Moodle**
 
-It adds no capabilities. Teachers need the right to write questions, students the right to attempt the quiz. Plans and answers are stored in the quiz attempt, where the privacy functions of Moodle export and delete them, and each run is an entry in the Moodle log. The last settings of a question author are kept as preferences and exported through the Privacy API. The plugin contacts no other server.
+Install the plugin, and that is all. There is no settings page, no second plugin and no statistics program on the server. Teachers find Design a study when they add a question to a question bank.
 
-### Before you use it
+**What Moodle keeps**
 
-- All data are invented. The templates teach methods and say nothing reliable about medicines, food or teaching.
-- A study has one treatment, one outcome and at most two groups. Dropouts and clustered samples are not included.
-- Students need JavaScript and a browser, because the Moodle app is not supported.
+Plans and conclusions are stored as answers in the quiz attempt and disappear with it. There are no data about real patients or pupils anywhere, because all of it is made up. The plugin remembers the settings of an author's last question and contacts nobody.
+
+## Pictures
+
+The first picture is the header drawing of the README as a still PNG. The others are screenshots of a running Moodle, in this order:
+
+1. Design a study, a Moodle question type. Same tablet, same question, two different answers. When patients decide for themselves, the tablet seems to change blood pressure by -14.8 mmHg. When chance decides and nobody knows, it is -5.8. The hidden truth is -5.
+2. A learner plans a study in a quiz question: how is it decided who gets the tablet? Every choice costs a part of 400 coins.
+3. The data of the planned study: one dot for each person, the averages of both groups, and the choice of how to compare them.
+4. The feedback shows the truth behind the data, where the own result lies, and which weaknesses the plan had.
 
 ## Tags
 
