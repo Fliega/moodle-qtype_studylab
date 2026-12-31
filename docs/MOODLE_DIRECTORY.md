@@ -10,7 +10,7 @@ Research methods and statistics question type for Moodle quizzes: students plan 
 
 ## Description
 
-`Question type` `question/type/studylab`
+`Question type [question/type/studylab]`
 
 Students plan a small study, run it and say what it shows. If the plan is poor, the data mislead them, as in real life. Design a study is a Moodle question type for research methods and statistics. It needs no other plugin.
 
