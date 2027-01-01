@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.5
+
+* Every template and stylesheet names its copyright holder and licence, as Moodle asks for. Nothing changes in use.
+
 ## 1.0.4
 
 * When the session had ended and the student had logged in again in another tab, *Run my study* and the comparisons kept failing until the page was loaded again, and what was not yet saved was lost. The page now goes on with the new login of the same person.
