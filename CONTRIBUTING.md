@@ -15,6 +15,21 @@ The [test plan](docs/TEST_PLAN.md) describes the cases to try by hand and the sc
 
 Data are not stored. They are drawn again from the seed of an attempt, so any change to the order of random numbers changes the data of students who have already answered. The tests with fixed numbers fail in this case. Such a change needs a new `VERSION` in `classes/local/engine/simulator.php`, with the old way kept for old attempts.
 
+## Running the tests
+
+The JavaScript tests need Node.js 22.15 or later and nothing else. They run in the folder of the plugin:
+
+```bash
+node --test 'tests/js/*.test.mjs'
+```
+
+The others run from the Moodle root, after setting up [PHPUnit](https://moodledev.io/general/development/tools/phpunit) and [Behat](https://moodledev.io/general/development/tools/behat):
+
+```bash
+vendor/bin/phpunit --testsuite qtype_studylab_testsuite
+php admin/tool/behat/cli/run.php --tags=@qtype_studylab
+```
+
 ## New templates
 
 A template is a JSON file in `library/`. The tests check that a careful plan within the budget gets full marks, and that a careless one does not. Use neutral topics, and write texts that somebody without knowledge of statistics understands at once.

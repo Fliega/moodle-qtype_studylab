@@ -138,7 +138,9 @@ class qtype_studylab extends question_type {
         $question = $format->import_headers($data);
         $question->qtype = $this->name();
         foreach (self::OPTION_FIELDS as $field => $default) {
-            $question->$field = $format->getpath($data, ['#', $field, 0, '#'], $default);
+            $value = $format->getpath($data, ['#', $field, 0, '#'], $default);
+            // In a file that was edited by hand, elements inside of a setting arrive as a list.
+            $question->$field = is_array($value) ? $default : $value;
         }
         $format->import_hints($question, $data);
         return $question;

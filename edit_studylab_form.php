@@ -43,7 +43,12 @@ class qtype_studylab_edit_form extends question_edit_form {
         // The editor changes the text field below it. Without JavaScript, only that one is shown.
         $id = html_writer::random_id('qtstl');
         $mform->addElement('html', $PAGE->get_renderer('core')->render_from_template('qtype_studylab/editor', ['uniqid' => $id]));
-        $PAGE->requires->js_call_amd('qtype_studylab/editor', 'init', [$id, (int)$this->context->id]);
+        $PAGE->requires->js_call_amd('qtype_studylab/editor', 'init', [
+            $id,
+            (int)$this->context->id,
+            // A form that comes back with a message holds work of the author, also where it looks like a fresh template.
+            (bool)data_submitted(),
+        ]);
         $attributes = ['rows' => 20, 'cols' => 100, 'class' => 'font-monospace', 'spellcheck' => 'false'];
         $mform->addElement('textarea', 'definition', get_string('definition', 'qtype_studylab'), $attributes);
         $mform->setType('definition', PARAM_RAW);
@@ -72,7 +77,8 @@ class qtype_studylab_edit_form extends question_edit_form {
         foreach (grader::weights($this->question->options->weights ?? null) as $name => $weight) {
             $element = "weights[$name]";
             $mform->addElement('text', $element, get_string('part:' . $name, 'qtype_studylab'), ['size' => 4]);
-            $mform->setType($element, PARAM_INT);
+            // A whole number type would turn 1,5 into 1 without a word. See validation().
+            $mform->setType($element, PARAM_RAW_TRIMMED);
             $mform->setDefault($element, $weight);
         }
         $this->add_interactive_settings();
@@ -99,8 +105,13 @@ class qtype_studylab_edit_form extends question_edit_form {
             $errors['definition'] = implode('<br>', array_map('s', $problems));
         }
         $weights = $data['weights'] ?? [];
-        if ($weights && (min($weights) < 0 || max($weights) > 100 || array_sum($weights) <= 0)) {
-            $errors['weights[fair]'] = get_string('error:weights', 'qtype_studylab');
+        $isweight = static fn($weight): bool => is_scalar($weight) && preg_match('/^\d{1,3}$/D', (string)$weight) && $weight <= 100;
+        $wrong = array_keys(array_filter($weights, static fn($weight): bool => !$isweight($weight)));
+        if (!$wrong && $weights && array_sum($weights) <= 0) {
+            $wrong = ['fair'];
+        }
+        foreach ($wrong as $name) {
+            $errors["weights[$name]"] = get_string('error:weights', 'qtype_studylab');
         }
         return $errors;
     }

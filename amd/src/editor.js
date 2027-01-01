@@ -54,8 +54,9 @@ class Editor {
      * @param {HTMLElement} root Element of the editor.
      * @param {Number} contextid Context of the question category.
      * @param {Object} texts Language strings by name.
+     * @param {Boolean} returned Whether the form came back with a message.
      */
-    constructor(root, contextid, texts) {
+    constructor(root, contextid, texts, returned) {
         this.root = root;
         this.contextid = contextid;
         this.texts = texts;
@@ -64,7 +65,7 @@ class Editor {
         this.fields = root.querySelector('[data-qtstl-fields]');
         this.report = root.querySelector('[data-qtstl-report]');
         this.template = this.form.elements.template;
-        this.changed = this.template.value === '';
+        this.changed = returned || this.template.value === '';
         this.current = this.template.value;
         this.untouched = this.own();
         this.source.addEventListener('change', () => {
@@ -140,6 +141,11 @@ class Editor {
         const pending = new Pending('qtype_studylab/template');
         try {
             const template = await this.ask('use_template', {name});
+            if (this.template.value !== name) {
+                // Another template was chosen in the meantime, for example with the arrow keys. Its own request fills the form.
+                pending.resolve();
+                return;
+            }
             this.source.value = template.definition;
             this.form.elements.name.value = template.title;
             this.setQuestionText(template.questiontext);
@@ -149,8 +155,10 @@ class Editor {
             this.report.replaceChildren();
             this.build();
         } catch (error) {
-            this.template.value = this.current;
-            this.fail(error);
+            if (this.template.value === name) {
+                this.template.value = this.current;
+                this.fail(error);
+            }
         }
         pending.resolve();
     }
@@ -230,7 +238,11 @@ class Editor {
                 } else if (type === 'text') {
                     change(input.value);
                 } else if (Number.isFinite(input.valueAsNumber)) {
-                    change(input.valueAsNumber);
+                    value = input.valueAsNumber;
+                    change(value);
+                } else {
+                    // Empty, or not a number for this browser: show what is still in the study.
+                    input.value = value;
                 }
             },
         });
@@ -297,10 +309,10 @@ class Editor {
                 })),
                 strength(this.texts['field:onoutcome'], outcome.causes, variable.id),
                 variable.moved ? null : strength(this.texts['field:onchoice'], choosing.causes, variable.id),
-                this.field(this.texts['field:costs'], Number(variable.price), (value) => this.write(() => {
+                this.field(this.texts['field:costs'], Number(variable.price ?? 0), (value) => this.write(() => {
                     variable.price = value;
                 })),
-                this.field(this.texts['field:measurable'], Boolean(variable.measurable), (value) => this.write(() => {
+                this.field(this.texts['field:measurable'], Boolean(variable.measurable ?? true), (value) => this.write(() => {
                     variable.measurable = value;
                 })))));
     }
@@ -311,13 +323,15 @@ class Editor {
  *
  * @param {String} id Id of its element.
  * @param {Number} contextid Context of the question category.
+ * @param {Boolean} returned Whether the form came back with a message.
  */
-export const init = async(id, contextid) => {
+export const init = async(id, contextid, returned = false) => {
     const pending = new Pending('qtype_studylab/editor');
     try {
         const names = [...OWN, ...STORY.map((name) => `story:${name}`), ...Object.keys(NUMBERS).map((name) => `field:${name}`)];
         const strings = await getStrings(names.map((key) => ({key, component: 'qtype_studylab'})));
-        new Editor(document.getElementById(id), contextid, Object.fromEntries(names.map((name, i) => [name, strings[i]])));
+        const texts = Object.fromEntries(names.map((name, i) => [name, strings[i]]));
+        new Editor(document.getElementById(id), contextid, texts, returned);
     } catch (error) {
         exception(error);
     }

@@ -44,6 +44,7 @@ afterwards to remove everything except the people.
 | Unit tests | `vendor/bin/phpunit --testsuite qtype_studylab_testsuite` | no failures, no deprecations |
 | One test | `vendor/bin/phpunit --filter test_a_repeated_request` | no failures |
 | Browser tests | `php admin/tool/behat/cli/run.php --tags=@qtype_studylab` | all scenarios pass |
+| JavaScript tests, in the folder of the plugin, Node.js 22.15 or later | `node --test 'tests/js/*.test.mjs'` | `fail 0` |
 | Style | `moodle-plugin-ci phpcs --max-warnings 0 question/type/studylab` | no output |
 | JavaScript and styles | `npx grunt amd stylelint` in the plugin | no changes in `amd/build` |
 
@@ -96,6 +97,10 @@ Cases marked (automatic) are also covered by a unit or browser test.
 - [ ] TP-28 Second quiz: check a wrong conclusion, read the hint, *Try again*. The study is the same, and a right conclusion
   earns the mark less the penalty. (automatic)
 - [ ] TP-29 Quiz with *Each attempt builds on the last*: the second attempt shows study and conclusion of the first. (automatic)
+- [ ] TP-15 Questions 1 and 3 on one page: plan both, run only the first. The second keeps its plan, and each conclusion belongs
+  to its own question. (automatic)
+- [ ] TP-16 Question whose outcome has three decimals, for example a mean of 0.040 and a spread of 0.010. Both ends of the axis
+  below the dots show three decimals, in German with a comma. (automatic in English)
 
 ## Lost connection and ended session
 
@@ -106,8 +111,11 @@ Cases marked (automatic) are also covered by a unit or browser test.
   choose again: the new result is there.
 - [ ] TP-32 Server that never answers: after 30 seconds the message appears, and all buttons work again.
 - [ ] TP-33 Slow server (6 seconds): click a comparison twice. One request is sent, "One moment" is shown.
-- [ ] TP-34 Log out in a second tab, then choose a comparison. The page stays and says that the session has ended. Log in and
-  load the page: study and last saved answer are there.
+- [ ] TP-34 Log out in a second tab, then choose a comparison. The page stays and says that the session has ended. Log in again
+  in the second tab, go back and choose the comparison once more: the result appears. *Next page* stores the conclusion.
+  (automatic for running a study)
+- [ ] TP-66 As TP-34, but log in as another student in the second tab. The first page keeps its message, and nothing is stored
+  for the other student. (automatic)
 - [ ] TP-35 The attempt is open in two tabs. Submit it in the first and run a study in the second. "This question is no longer
   open" appears. (automatic)
 - [ ] TP-36 The time of the quiz runs out while the plan is open. The study can no longer be run. (automatic)
@@ -142,6 +150,18 @@ Cases marked (automatic) are also covered by a unit or browser test.
 - [ ] TP-53 Switch the network off and take a template. "The server does not answer" appears, the selection goes back, the form
   keeps its content.
 - [ ] TP-54 Log out in a second tab and take a template. The form stays open and says that the session has ended.
+- [ ] TP-74 After TP-54, log in again in the second tab and take the template once more. It is filled in, and the form can be
+  saved. (automatic in part)
+- [ ] TP-75 Weight of *Enough participants* "1,5" or empty. The form names the allowed numbers and keeps what was typed.
+  (automatic)
+- [ ] TP-76 New question, change a number under *Change details*, type a wrong weight, save. When the form is back with its
+  message, take another template. The form asks first. (automatic)
+- [ ] TP-77 *Change details*: empty a number field and leave it. It shows the number of the study again. (automatic)
+- [ ] TP-78 Click on *Template* and move through the list quickly with the arrow keys. Name, text and study are those of the
+  template that is chosen at the end. (automatic)
+- [ ] TP-79 Edit an exported XML file: an element instead of the JSON text, `1e999` as the number of studies, no settings at all.
+  The import gives a question or a message, never an error page. (automatic)
+- [ ] TP-58 Put `\u0000` into a text of the story and save. Attempts can be started and submitted. (automatic)
 - [ ] TP-55 Broken JSON, a budget of 1 coin, a variable that causes itself. Saving is refused, and each problem is named.
   (automatic)
 - [ ] TP-56 Weights: all 0, one of 101, one of -5. Saving is refused.

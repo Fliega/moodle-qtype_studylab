@@ -246,9 +246,21 @@ final class view {
             'binary' => $isbinary,
             'axis' => $isbinary ? $this->words->outcome : $this->words->outcome . ' (' . $this->words->unit . ')',
             'groups' => $groups,
+            'ends' => $isbinary ? null : $this->ends(array_merge(...array_column($groups, 'values'))),
             'table' => $this->comparison_table($study),
             'download' => $download ? $this->columns($study) : null,
         ];
+    }
+
+    /**
+     * Smallest and largest value, for the ends of the axis.
+     *
+     * @param float[] $values Values of all people.
+     * @return string[]
+     */
+    private function ends(array $values): array {
+        $decimals = $this->definition['outcome']['decimals'];
+        return [$this->number(min($values), $decimals), $this->number(max($values), $decimals)];
     }
 
     /**

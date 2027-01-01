@@ -213,3 +213,32 @@ Feature: Plan a study, run it and draw a conclusion
     And I should see "Difference:"
     And I click on "Draw my conclusion" "button"
     And "button[aria-pressed='true']" "css_element" should exist in the ".qtstl-box" "css_element"
+
+  Scenario: After a new login in another window the plan can still be run and handed in
+    Given the following "questions" exist:
+      | questioncategory | qtype    | name  | template |
+      | Tests            | studylab | Study | smoking  |
+    And quiz "Quiz" contains the following questions:
+      | question | page |
+      | Study    | 1    |
+    And I am on the "Quiz" "mod_quiz > View" page logged in as "student"
+    And I press "Attempt quiz"
+    And I press "Start planning"
+    And I click on "You do not decide it" "button"
+    And I click on "Next" "button" in the ".qtstl-nav" "css_element"
+    And I click on ".qtstl-card" "css_element"
+    And I click on "Next" "button" in the ".qtstl-nav" "css_element"
+    And I click on "Next" "button" in the ".qtstl-nav" "css_element"
+    And I click on "My plan is ready" "button"
+    And I open the study design question in a window beside this one
+    And I log out
+    And I go back to the first window with the study design question
+    When I click on "Run my study" "button"
+    Then I should see "Your session has ended" in the ".qtstl-message" "css_element"
+    And I go on in the window beside this one
+    And I log in as "student"
+    And I go back to the first window with the study design question
+    And I click on "Run my study" "button"
+    And I should see "Here is what happened"
+    And I press "Finish attempt ..."
+    And I should see "Incomplete answer"

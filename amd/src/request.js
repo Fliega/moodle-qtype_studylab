@@ -18,6 +18,7 @@
  *
  * The module core/ajax leads to the login page when the session has ended, and everything typed since the
  * last save is lost. It also waits without limit. Here the request fails with a message, and the page stays open.
+ * After a new login in another tab the page goes on with the key of the new session.
  *
  * @module     qtype_studylab/request
  * @copyright  2026 Fliega {@link http://fliega.com}
@@ -34,33 +35,95 @@ const TIMEOUT = 30000;
 const SESSION = ['servicerequireslogin', 'invalidsesskey', 'requireloginerror'];
 
 /**
- * Calls a web service.
+ * Fetches an address, but not for ever.
+ *
+ * @param {String} url Address.
+ * @param {Object} options Options of fetch.
+ * @param {Function} read Reads the body. It counts towards the limit too.
+ * @returns {Promise<*>} What read returns.
+ */
+const load = async(url, options, read) => {
+    const abort = new AbortController();
+    const timer = setTimeout(() => abort.abort(), TIMEOUT);
+    try {
+        const response = await fetch(url, {...options, signal: abort.signal});
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+        return await read(response);
+    } finally {
+        clearTimeout(timer);
+    }
+};
+
+/**
+ * Takes over the key of a new session after a login in another tab.
+ *
+ * The key counts only if the same person has logged in: at a shared computer nothing may be sent in the name of the next one.
+ * Loading the page also opens the question in the new session, without which the server refuses to run a study.
+ *
+ * @param {String} used Key of the request that has failed.
+ * @returns {Promise<Boolean>} Whether there is a new key.
+ */
+const renewKey = async(used) => {
+    if (Config.sesskey !== used) {
+        // Another request has failed at the same moment and was quicker.
+        return true;
+    }
+    try {
+        const page = await load(window.location.href, {}, (response) => response.text());
+        const key = page.match(/"sesskey":"(\w+)"/)?.[1];
+        const user = page.match(/"userId":(\d+)/)?.[1];
+        if (!key || key === used || Number(user) !== Number(Config.userId)) {
+            return false;
+        }
+        Config.sesskey = key;
+        // The form around the question carries the key as well. With the old one, it could not be sent any more.
+        document.querySelectorAll('input[name="sesskey"]').forEach((field) => {
+            field.value = key;
+        });
+        return true;
+    } catch (error) {
+        return false;
+    }
+};
+
+/**
+ * Sends one request.
+ *
+ * @param {String} methodname Name of the function.
+ * @param {Object} args Arguments.
+ * @returns {Promise<Object>} Result.
+ */
+const send = async(methodname, args) => {
+    const reply = await load(`${Config.wwwroot}/lib/ajax/service.php?sesskey=${Config.sesskey}&info=${methodname}`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify([{index: 0, methodname, args}]),
+    }, (response) => response.json());
+    const result = Array.isArray(reply) ? reply[0] : reply;
+    if (result.error) {
+        throw result.exception ?? result;
+    }
+    return result.data;
+};
+
+/**
+ * Calls a web service. If the session has been replaced by a new login of the same person, the request is sent once more.
  *
  * @param {String} methodname Name of the function.
  * @param {Object} args Arguments.
  * @returns {Promise<Object>} Result.
  */
 export const request = async(methodname, args) => {
-    const abort = new AbortController();
-    const timer = setTimeout(() => abort.abort(), TIMEOUT);
+    const used = Config.sesskey;
     try {
-        const response = await fetch(`${Config.wwwroot}/lib/ajax/service.php?sesskey=${Config.sesskey}&info=${methodname}`, {
-            method: 'POST',
-            headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify([{index: 0, methodname, args}]),
-            signal: abort.signal,
-        });
-        if (!response.ok) {
-            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        return await send(methodname, args);
+    } catch (error) {
+        if (cause(error) === 'session' && await renewKey(used)) {
+            return send(methodname, args);
         }
-        const reply = await response.json();
-        const result = Array.isArray(reply) ? reply[0] : reply;
-        if (result.error) {
-            throw result.exception ?? result;
-        }
-        return result.data;
-    } finally {
-        clearTimeout(timer);
+        throw error;
     }
 };
 
