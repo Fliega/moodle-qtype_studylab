@@ -23,6 +23,7 @@ use mod_quiz\quiz_attempt;
 use mod_quiz\quiz_settings;
 use qtype_studylab\local\grader;
 use qtype_studylab\local\study_desk;
+use qtype_studylab\local\template_library;
 use qtype_studylab\local\view;
 
 defined('MOODLE_INTERNAL') || die();
@@ -655,5 +656,38 @@ final class attempt_test extends \advanced_testcase {
     public function test_a_page_that_was_only_looked_at_stores_nothing(): void {
         $attempt = $this->start('announced');
         $this->assertSame(1, $this->save_and_reload($attempt, ['plan' => ['measured' => []]])[1]);
+    }
+
+    /**
+     * An emptied answer has a line in the response history like any other, without a placeholder in it.
+     */
+    public function test_history_of_an_emptied_answer(): void {
+        $attempt = $this->start();
+        $this->save_and_reload($attempt, ['plan' => ['structure' => 'random']]);
+        $attempt = quiz_attempt::create((int)$attempt->get_attemptid());
+        $attempt->process_submitted_actions(time(), false, [1 => ['answer' => '']]);
+        $qa = quiz_attempt::create((int)$attempt->get_attemptid())->get_question_attempt(1);
+        $this->assertSame(3, $qa->get_num_steps());
+        $this->assertStringContainsString('A draw decides', $qa->summarise_action($qa->get_step(1)));
+        $this->assertStringNotContainsString('{$a', $qa->summarise_action($qa->get_step(2)));
+    }
+
+    /**
+     * A strange character in the story must not stop an attempt: the right answer is stored as text when it starts.
+     */
+    public function test_attempt_with_a_control_character_in_the_story(): void {
+        global $DB;
+        $attempt = $this->start();
+        $strange = '\\u0000p<0.05 & \\u000bWith the tablet';
+        $definition = str_replace('With the tablet', $strange, template_library::json('bloodpressure'), $count);
+        $this->assertSame(1, $count);
+        $DB->set_field('qtype_studylab_options', 'definition', $definition, ['questionid' => $this->questionid]);
+        \question_bank::notify_question_edited($this->questionid);
+        $plan = \qtype_studylab_test_helper::PLAN;
+        $this->finish($attempt, $plan);
+        $attempt = $this->new_attempt(2);
+        $this->render($attempt);
+        $study = $this->view('run_study', $attempt, ['answer' => $plan]);
+        $this->assertSame('p<0.05 & With the tablet', $study['groups'][0]['label']);
     }
 }

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.4
+
+* When the session had ended and the student had logged in again in another tab, *Run my study* and the comparisons kept failing until the page was loaded again, and what was not yet saved was lost. The page now goes on with the new login of the same person.
+* The ends of the axis below the dots show as many decimals as the outcome has. Small values such as 0.012 to 0.048 were shown as 0 and 0. They also use the decimal sign of the language.
+* Editing form: a weight such as "1,5" was stored as 1 without a word. The form now asks for a whole number.
+* Editing form: when it came back with a message, another template replaced the changed study without asking.
+* Editing form: a number field that was emptied looked empty although the study kept its number. It shows the number again.
+* Editing form: when two templates were chosen quickly one after the other, the form could show the first one.
+* Control characters in a text of the study no longer prevent an attempt from starting.
+* Import: a file that was edited by hand gets a message instead of stopping with an error when the definition is not a text.
+
 ## 1.0.3
 
 * A student who chose "Compare, keeping something equal" and left the page before saying what to keep equal found the choice gone. This happened when announcing the comparison and after running the study. The choice is now kept. As before, a study cannot be run and nothing is marked until something is chosen.

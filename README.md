@@ -56,21 +56,22 @@ Welch and paired t test, difference of proportions with Newcombe intervals, and 
 ## Quality
 
 <details>
-<summary>97 unit tests, and 2,289 results compared with a separate calculation. Not tried on real phones or Safari.</summary>
+<summary>104 unit tests, and 2,289 results compared with a separate calculation. Not tried on real phones or Safari.</summary>
 
 <br>
 
-| What | How much (version 1.0.3) |
+| What | How much (version 1.0.4) |
 |---|---|
-| Unit tests | 97 tests with 630 checks, Moodle 4.5 and 5.3, PostgreSQL and MariaDB |
-| Browser tests | 8 scenarios with 249 steps, in Chrome on 4.5 and 5.3, in Firefox on 5.3, with accessibility checks |
+| Unit tests | 104 tests with 655 checks, Moodle 4.5 and 5.3, PostgreSQL and MariaDB |
+| Browser tests | 10 scenarios with 301 steps in Chrome on Moodle 4.5 and 5.3, with accessibility checks; in Firefox with version 1.0.3 |
+| JavaScript tests | 36 tests in Node.js 22, among them an ended login and late answers |
 | Statistics (1.0.2) | 2,289 results of all templates: difference, interval and p value agree |
 | Trial (1.0.2) | 300 students, all 20 templates, two quizzes with 300 attempts each, with regrading, backup and restore |
 | Outages (1.0.2) | slow, refusing and silent server, lost answer, ended session, two tabs |
 | Update (1.0.2) | from 1.0.0 with 200 attempts: data, answers and marks the same |
 
-Version 1.0.3 changes only how a half chosen comparison is kept. Not tested: real phones and tablets, Safari, screen readers,
-and more than 300 students at the same moment. The [test plan](docs/TEST_PLAN.md) has what you need to repeat it.
+The trials marked 1.0.2 were not repeated with this version. Not tested: real phones and tablets, Safari, screen readers, and
+more than 300 students at the same moment. The [test plan](docs/TEST_PLAN.md) has what you need to repeat it.
 
 </details>
 

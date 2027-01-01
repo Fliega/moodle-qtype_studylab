@@ -122,7 +122,7 @@ final class definition {
             'leaveout' => array_values(array_intersect(self::PRICES, array_filter(self::part($raw, 'leaveout'), 'is_string'))),
             'impossible' => array_intersect_key(
                 array_filter(array_map(
-                    static fn($text): string => is_string($text) ? trim($text) : '',
+                    static fn($text): string => is_string($text) ? self::printable($text) : '',
                     self::part($raw, 'impossible')
                 )),
                 array_flip(self::PRICES)
@@ -185,6 +185,16 @@ final class definition {
     }
 
     /**
+     * A text without the characters that a database or an XML file cannot hold.
+     *
+     * @param string $text Text.
+     * @return string
+     */
+    private static function printable(string $text): string {
+        return trim(preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F]+/', '', $text));
+    }
+
+    /**
      * An entry that is a text.
      *
      * @param array $raw Array.
@@ -192,7 +202,7 @@ final class definition {
      * @return string
      */
     private static function text(array $raw, string $name): string {
-        return is_scalar($raw[$name] ?? null) ? trim((string)$raw[$name]) : '';
+        return is_scalar($raw[$name] ?? null) ? self::printable((string)$raw[$name]) : '';
     }
 
     /**

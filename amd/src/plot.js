@@ -61,9 +61,8 @@ const dots = (study) => {
                 svg('path', {d: `M0 ${HEIGHT + 6}H${WIDTH}`, 'class': 'qtstl-axis'}),
                 svg('path', {d: `M${mean} 0V${HEIGHT + 10}`, 'class': 'qtstl-mean'})));
     });
-    const ends = [low, low + step * COLUMNS].map((value) => String(Math.round(value * 10) / 10));
-    return [...drawings, el('p', {'class': 'qtstl-ends', dir: 'ltr'}, el('span', {}, ends[0]),
-        el('span', {dir: 'auto'}, study.axis), el('span', {}, ends[1]))];
+    return [...drawings, el('p', {'class': 'qtstl-ends', dir: 'ltr'}, el('span', {}, study.ends[0]),
+        el('span', {dir: 'auto'}, study.axis), el('span', {}, study.ends[1]))];
 };
 
 /**

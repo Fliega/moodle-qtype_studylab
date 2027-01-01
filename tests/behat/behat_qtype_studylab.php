@@ -40,6 +40,15 @@ class behat_qtype_studylab extends behat_base {
     }
 
     /**
+     * Goes to the second window again.
+     *
+     * @When I go on in the window beside this one
+     */
+    public function go_on_in_window_beside(): void {
+        $this->getSession()->switchToWindow('beside');
+    }
+
+    /**
      * Goes back to the first window. Chrome without a screen does not tell the page that it has the focus.
      *
      * @When I go back to the first window with the study design question

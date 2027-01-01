@@ -74,4 +74,22 @@ final class view_test extends \advanced_testcase {
             $this->assertGreaterThan(1, count($seen), "$option is always in the same place");
         }
     }
+
+    /**
+     * The axis has as many decimals as the values, so that small numbers do not all become 0.
+     */
+    public function test_ends_of_the_axis(): void {
+        $definition = json_decode(template_library::json('bloodpressure'), true);
+        $small = ['decimals' => 3, 'mean' => 0.04, 'sd' => 0.01, 'effect' => -0.01, 'relevant' => 0.005];
+        $definition['outcome'] = $small + $definition['outcome'];
+        $definition = definition::decode(json_encode($definition));
+        $view = (new view($definition))->study(new study($definition, \qtype_studylab_test_helper::PLAN['plan'], 'seed'), false);
+        $values = array_merge(...array_column($view['groups'], 'values'));
+        $expected = array_map(
+            static fn(float $end): string => str_replace('-', "\u{2212}", format_float($end, 3)),
+            [min($values), max($values)]
+        );
+        $this->assertSame($expected, $view['ends']);
+        $this->assertNotSame($view['ends'][0], $view['ends'][1]);
+    }
 }

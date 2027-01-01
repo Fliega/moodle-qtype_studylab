@@ -78,3 +78,24 @@ Feature: Create a study design question
     And I press "id_submitbutton"
     And I am on the "New web page" "core_question > preview" page
     And I should see "Start planning"
+
+  Scenario: A weight with a comma gets a message, and the study is not replaced without asking afterwards
+    Given I am on the "Quiz" "mod_quiz > question bank" page logged in as "teacher"
+    And I press "Create a new question ..."
+    And I set the field "Design a study" to "1"
+    And I click on "Add" "button" in the "Choose a question type to add" "dialogue"
+    And I click on "Change details" "text"
+    And I set the field "Smallest difference that matters" to "7"
+    And I expand all fieldsets
+    And I set the field "weights[people]" to "1,5"
+    When I press "id_submitbutton"
+    Then I should see "Weights are whole numbers from 0 to 100"
+    And the field "weights[people]" matches value "1,5"
+    And I set the field "Template" to "Coffee and concentration"
+    And I click on "Cancel" "button" in the "Template" "dialogue"
+    And I click on "Change details" "text"
+    And the field "Smallest difference that matters" matches value "7"
+    And I set the field "weights[people]" to "20"
+    And I press "id_submitbutton"
+    And I am on the "Blood pressure tablet" "core_question > edit" page
+    And the field "weights[people]" matches value "20"

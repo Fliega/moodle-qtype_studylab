@@ -151,4 +151,42 @@ final class question_type_test extends \advanced_testcase {
         $collection = privacy\provider::get_metadata(new \core_privacy\local\metadata\collection('qtype_studylab'));
         $this->assertCount(6, $collection->get_collection());
     }
+
+    /**
+     * Files that were edited by hand.
+     *
+     * @return array[]
+     */
+    public static function edited_files(): array {
+        return [
+            'a list as the definition' => ['~<definition>.*</definition>~s', '<definition><text>{}</text></definition>', false],
+            'a list as the weights' => ['~<weights>.*</weights>~s', '<weights><fair>9</fair></weights>', true],
+            'numbers the database cannot hold' => ['~<runs>\d+</runs>~', '<runs>1e999</runs>', true],
+            'no settings' => ['~<runs>.*</showtruth>~s', '', true],
+        ];
+    }
+
+    /**
+     * An edited file either gives a question that works or a message. It never stops the import.
+     *
+     * @param string $find Pattern of what is replaced in the file.
+     * @param string $replacement What is there instead.
+     * @param bool $works Whether the question can be saved.
+     * @dataProvider edited_files
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('edited_files')]
+    public function test_import_of_an_edited_file(string $find, string $replacement, bool $works): void {
+        $question = $this->create();
+        $format = new \qformat_xml();
+        $xml = preg_replace($find, $replacement, $format->writequestion($question), 1, $count);
+        $this->assertSame(1, $count);
+        $imported = $format->readquestions(['<quiz>' . $xml . '</quiz>'])[0];
+        $imported->id = $question->id;
+        $imported->context = \context::instance_by_id($question->contextid);
+        $result = \question_bank::get_qtype('studylab')->save_question_options($imported);
+        $this->assertSame($works, empty($result->error));
+        $saved = \question_bank::load_question_data($question->id)->options;
+        $this->assertContains((int)$saved->runs, [1, 2, 3]);
+        $this->assertSame(grader::WEIGHTS, grader::weights($saved->weights));
+    }
 }

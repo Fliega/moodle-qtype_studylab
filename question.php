@@ -158,7 +158,7 @@ class qtype_studylab_question extends question_graded_automatically {
         foreach ($answer['weak'] ?? [] as $weakness) {
             $parts[] = $view->say('weak:' . $weakness);
         }
-        return implode('; ', array_filter($parts)) ?: null;
+        return implode('; ', array_filter($parts));
     }
 
     #[\Override]
